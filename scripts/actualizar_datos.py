@@ -265,6 +265,12 @@ def agregar_por_propiedad(
             if QID.match(etiqueta) and etiqueta in resueltas:
                 etiquetas[clave] = resueltas[etiqueta]
 
+    # Permitir nombres alternativos definidos en el manifest (por QID).
+    for qid, texto in vista.get("etiquetas", {}).items():
+        for valor in etiquetas:
+            if valor.rsplit("/", 1)[-1] == qid:
+                etiquetas[valor] = texto
+
     conteo = collections.Counter(valor for _, valor in pares)
     categorias = len(conteo)
     filas = [

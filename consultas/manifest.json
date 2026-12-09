@@ -35,6 +35,7 @@
       "clave": "item",
       "agregar": "tipo",
       "excluir": ["Q47461344", "Q3331189"],
+      "etiquetas": { "Q1907875": "tesis de maestría" },
       "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión».",
       "archivo": "tipos.rq",
       "fuentes": [
