@@ -35,7 +35,7 @@ scripts/
 datos/                 # snapshot de resultados (se versiona)
   obras.json
   obras-tipos.json
-  obras-por-decada.json
+  obras-por-tiempo.json
   obras-por-fuente.json
   resumen.json
 index.html

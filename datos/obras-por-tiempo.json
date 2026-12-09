@@ -1,0 +1,951 @@
+{
+  "meta": {
+    "id": "obras-por-tiempo",
+    "titulo": "Cantidad de trabajos por período",
+    "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
+    "tipo": "barras",
+    "generado": "2026-12-09T22:30:08+00:00",
+    "total": 728,
+    "ejeX": "",
+    "ejeY": "Trabajos",
+    "origen": "obras",
+    "omitidos": 0,
+    "series": [
+      "anio",
+      "lustro",
+      "decada"
+    ],
+    "porDefecto": "decada",
+    "consulta": "# Obras cuyo tema principal (P921) es\n# \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# La misma consulta se ejecuta en los dos endpoints de WDQS\n# (principal y scholarly) y los resultados se unen por ?item.\n\nSELECT DISTINCT ?item ?itemLabel ?itemDescription ?fecha ?doi WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  OPTIONAL { ?item wdt:P577 ?fecha . }\n  OPTIONAL { ?item wdt:P356 ?doi . }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
+    "fuentes": [
+      {
+        "nombre": "WDQS principal",
+        "endpoint": "https://query-next.wikidata.org/sparql",
+        "filas": 97
+      },
+      {
+        "nombre": "WDQS scholarly",
+        "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
+        "filas": 637
+      }
+    ]
+  },
+  "filas": [
+    {
+      "etiqueta": "1860",
+      "valor": 1
+    },
+    {
+      "etiqueta": "1870",
+      "valor": 4
+    },
+    {
+      "etiqueta": "1880",
+      "valor": 1
+    },
+    {
+      "etiqueta": "1890",
+      "valor": 1
+    },
+    {
+      "etiqueta": "1900",
+      "valor": 7
+    },
+    {
+      "etiqueta": "1910",
+      "valor": 6
+    },
+    {
+      "etiqueta": "1920",
+      "valor": 7
+    },
+    {
+      "etiqueta": "1930",
+      "valor": 13
+    },
+    {
+      "etiqueta": "1940",
+      "valor": 7
+    },
+    {
+      "etiqueta": "1950",
+      "valor": 9
+    },
+    {
+      "etiqueta": "1960",
+      "valor": 16
+    },
+    {
+      "etiqueta": "1970",
+      "valor": 11
+    },
+    {
+      "etiqueta": "1980",
+      "valor": 18
+    },
+    {
+      "etiqueta": "1990",
+      "valor": 29
+    },
+    {
+      "etiqueta": "2000",
+      "valor": 174
+    },
+    {
+      "etiqueta": "2010",
+      "valor": 329
+    },
+    {
+      "etiqueta": "2020",
+      "valor": 95
+    }
+  ],
+  "series": {
+    "anio": [
+      {
+        "etiqueta": "1867",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1868",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1869",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1870",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1871",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1872",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1873",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1874",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1875",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1876",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1877",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1878",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1879",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1880",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1881",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1882",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1883",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1884",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1885",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1886",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1887",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1888",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1889",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1890",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1891",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1892",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1893",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1894",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1895",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1896",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1897",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1898",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1899",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1900",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1901",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1902",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1903",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1904",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1905",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1906",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1907",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1908",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1909",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1910",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1911",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1912",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1913",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1914",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1915",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1916",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1917",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1918",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1919",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1920",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1921",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1922",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1923",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1924",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1925",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1926",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1927",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1928",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1929",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1930",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1931",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1932",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1933",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1934",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1935",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1936",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1937",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1938",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1939",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1940",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1941",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1942",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1943",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1944",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1945",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1946",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1947",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1948",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1949",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1950",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1951",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1952",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1953",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1954",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1955",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1956",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1957",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1958",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1959",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1960",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1961",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1962",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1963",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1964",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1965",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1966",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1967",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1968",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1969",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1970",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1971",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1972",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1973",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1974",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1975",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1976",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1977",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1978",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1979",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1980",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1981",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1982",
+        "valor": 5
+      },
+      {
+        "etiqueta": "1983",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1984",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1985",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1986",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1987",
+        "valor": 5
+      },
+      {
+        "etiqueta": "1988",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1989",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1990",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1991",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1992",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1993",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1994",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1995",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1996",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1997",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1998",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1999",
+        "valor": 11
+      },
+      {
+        "etiqueta": "2000",
+        "valor": 17
+      },
+      {
+        "etiqueta": "2001",
+        "valor": 10
+      },
+      {
+        "etiqueta": "2002",
+        "valor": 5
+      },
+      {
+        "etiqueta": "2003",
+        "valor": 10
+      },
+      {
+        "etiqueta": "2004",
+        "valor": 13
+      },
+      {
+        "etiqueta": "2005",
+        "valor": 14
+      },
+      {
+        "etiqueta": "2006",
+        "valor": 13
+      },
+      {
+        "etiqueta": "2007",
+        "valor": 33
+      },
+      {
+        "etiqueta": "2008",
+        "valor": 26
+      },
+      {
+        "etiqueta": "2009",
+        "valor": 33
+      },
+      {
+        "etiqueta": "2010",
+        "valor": 33
+      },
+      {
+        "etiqueta": "2011",
+        "valor": 25
+      },
+      {
+        "etiqueta": "2012",
+        "valor": 16
+      },
+      {
+        "etiqueta": "2013",
+        "valor": 30
+      },
+      {
+        "etiqueta": "2014",
+        "valor": 22
+      },
+      {
+        "etiqueta": "2015",
+        "valor": 48
+      },
+      {
+        "etiqueta": "2016",
+        "valor": 62
+      },
+      {
+        "etiqueta": "2017",
+        "valor": 23
+      },
+      {
+        "etiqueta": "2018",
+        "valor": 25
+      },
+      {
+        "etiqueta": "2019",
+        "valor": 45
+      },
+      {
+        "etiqueta": "2020",
+        "valor": 18
+      },
+      {
+        "etiqueta": "2021",
+        "valor": 14
+      },
+      {
+        "etiqueta": "2022",
+        "valor": 15
+      },
+      {
+        "etiqueta": "2023",
+        "valor": 21
+      },
+      {
+        "etiqueta": "2024",
+        "valor": 10
+      },
+      {
+        "etiqueta": "2025",
+        "valor": 7
+      },
+      {
+        "etiqueta": "2026",
+        "valor": 10
+      }
+    ],
+    "lustro": [
+      {
+        "etiqueta": "1865",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1870",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1875",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1880",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1885",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1890",
+        "valor": 0
+      },
+      {
+        "etiqueta": "1895",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1900",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1905",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1910",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1915",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1920",
+        "valor": 3
+      },
+      {
+        "etiqueta": "1925",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1930",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1935",
+        "valor": 6
+      },
+      {
+        "etiqueta": "1940",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1945",
+        "valor": 5
+      },
+      {
+        "etiqueta": "1950",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1955",
+        "valor": 2
+      },
+      {
+        "etiqueta": "1960",
+        "valor": 5
+      },
+      {
+        "etiqueta": "1965",
+        "valor": 11
+      },
+      {
+        "etiqueta": "1970",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1975",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1980",
+        "valor": 12
+      },
+      {
+        "etiqueta": "1985",
+        "valor": 6
+      },
+      {
+        "etiqueta": "1990",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1995",
+        "valor": 22
+      },
+      {
+        "etiqueta": "2000",
+        "valor": 55
+      },
+      {
+        "etiqueta": "2005",
+        "valor": 119
+      },
+      {
+        "etiqueta": "2010",
+        "valor": 126
+      },
+      {
+        "etiqueta": "2015",
+        "valor": 203
+      },
+      {
+        "etiqueta": "2020",
+        "valor": 78
+      },
+      {
+        "etiqueta": "2025",
+        "valor": 17
+      }
+    ],
+    "decada": [
+      {
+        "etiqueta": "1860",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1870",
+        "valor": 4
+      },
+      {
+        "etiqueta": "1880",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1890",
+        "valor": 1
+      },
+      {
+        "etiqueta": "1900",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1910",
+        "valor": 6
+      },
+      {
+        "etiqueta": "1920",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1930",
+        "valor": 13
+      },
+      {
+        "etiqueta": "1940",
+        "valor": 7
+      },
+      {
+        "etiqueta": "1950",
+        "valor": 9
+      },
+      {
+        "etiqueta": "1960",
+        "valor": 16
+      },
+      {
+        "etiqueta": "1970",
+        "valor": 11
+      },
+      {
+        "etiqueta": "1980",
+        "valor": 18
+      },
+      {
+        "etiqueta": "1990",
+        "valor": 29
+      },
+      {
+        "etiqueta": "2000",
+        "valor": 174
+      },
+      {
+        "etiqueta": "2010",
+        "valor": 329
+      },
+      {
+        "etiqueta": "2020",
+        "valor": 95
+      }
+    ]
+  }
+}

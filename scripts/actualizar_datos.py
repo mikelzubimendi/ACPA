@@ -123,42 +123,66 @@ def anio(registro: dict, campo: str) -> int | None:
     return None
 
 
-def derivar(vista: dict, filas: list[dict]) -> list[dict]:
+def serie_temporal(
+    filas: list[dict], campo: str, paso: int
+) -> tuple[list[dict], int]:
+    """Cuenta trabajos por período (año, lustro o década) y completa los vacíos."""
+    conteo: dict[int, int] = {}
+    usados = 0
+    for registro in filas:
+        valor = anio(registro, campo)
+        if valor is None:
+            continue
+        inicio = valor - valor % paso
+        conteo[inicio] = conteo.get(inicio, 0) + 1
+        usados += 1
+
+    if conteo:
+        for inicio in range(min(conteo), max(conteo) + 1, paso):
+            conteo.setdefault(inicio, 0)
+
+    return [
+        {"etiqueta": str(inicio), "valor": conteo[inicio]}
+        for inicio in sorted(conteo)
+    ], usados
+
+
+def derivar(vista: dict, filas: list[dict]) -> dict:
     """Genera una serie agregada a partir de las filas de otra vista."""
     por = vista["por"]
     campo = vista["campo"]
-    conteo: dict[str, int] = {}
-    total = 0
 
-    for registro in filas:
-        if por == "lista":
+    if por == "tiempo":
+        granularidades = vista.get("granularidades", ["anio", "lustro", "decada"])
+        pasos = {"anio": 1, "lustro": 5, "decada": 10}
+        series = {}
+        omitidos = 0
+        for granularidad in granularidades:
+            series[granularidad], usados = serie_temporal(
+                filas, campo, pasos[granularidad]
+            )
+            omitidos = len(filas) - usados
+        return {"series": series, "omitidos": omitidos}
+
+    if por == "lista":
+        conteo: dict[str, int] = {}
+        for registro in filas:
             valores = registro.get(campo) or []
             if not isinstance(valores, list):
                 valores = [valores]
             for valor in valores:
                 conteo[str(valor)] = conteo.get(str(valor), 0) + 1
-            total += 1
-        else:
-            valor = anio(registro, campo)
-            if valor is None:
-                continue
-            clave = str((valor // 10) * 10) if por == "decada" else str(valor)
-            conteo[clave] = conteo.get(clave, 0) + 1
-            total += 1
-
-    if por == "lista":
         ordenadas = sorted(conteo.items(), key=lambda par: (-par[1], par[0]))
-    else:
-        if por == "decada" and conteo:
-            # Completar las décadas sin trabajos para que el eje sea continuo.
-            for decada in range(min(int(k) for k in conteo), max(int(k) for k in conteo) + 1, 10):
-                conteo.setdefault(str(decada), 0)
-        ordenadas = sorted(conteo.items(), key=lambda par: int(par[0]))
+        return {
+            "filas": [
+                {"etiqueta": etiqueta, "valor": valor} for etiqueta, valor in ordenadas
+            ],
+            "omitidos": 0,
+        }
 
-    return {
-        "filas": [{"etiqueta": etiqueta, "valor": valor} for etiqueta, valor in ordenadas],
-        "omitidos": len(filas) - total if por != "lista" else 0,
-    }
+    paso = {"anio": 1, "lustro": 5, "decada": 10}[por]
+    serie, usados = serie_temporal(filas, campo, paso)
+    return {"filas": serie, "omitidos": len(filas) - usados}
 
 
 def pedir_json(url: str) -> dict:
@@ -308,6 +332,14 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
         if derivada.get("de") != vista["id"]:
             continue
         serie = derivar(derivada, filas)
+        series = serie.get("series")
+        por_defecto = derivada.get("porDefecto", "")
+        if series:
+            por_defecto = por_defecto or next(iter(series))
+            filas_serie = series[por_defecto]
+        else:
+            filas_serie = serie["filas"]
+
         derivada_datos = {
             "meta": {
                 "id": derivada["id"],
@@ -315,14 +347,20 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
                 "descripcion": derivada.get("descripcion", ""),
                 "tipo": derivada.get("tipo", "barras"),
                 "generado": datos["meta"]["generado"],
-                "total": sum(fila["valor"] for fila in serie["filas"]),
+                "total": sum(fila["valor"] for fila in filas_serie),
                 "ejeX": derivada.get("ejeX", ""),
                 "ejeY": derivada.get("ejeY", ""),
                 "origen": vista["id"],
                 "omitidos": serie["omitidos"],
+                "series": list(series) if series else [],
+                "porDefecto": por_defecto,
+                "consulta": datos["meta"]["consulta"],
+                "fuentes": datos["meta"]["fuentes"],
             },
-            "filas": serie["filas"],
+            "filas": filas_serie,
         }
+        if series:
+            derivada_datos["series"] = series
         escribir(derivada["id"], derivada_datos)
 
     print(f"  ✓ {total} registros únicos\n")

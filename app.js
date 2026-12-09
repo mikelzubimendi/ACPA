@@ -95,6 +95,7 @@ function colores() {
 const etiquetasDeValor = {
   id: "etiquetasDeValor",
   afterDatasetsDraw(grafico) {
+    if (grafico.data.labels.length > 40) return;
     const { ctx } = grafico;
     const conjunto = grafico.getDatasetMeta(0);
     ctx.save();
@@ -178,6 +179,7 @@ function dibujarGrafico(grafico) {
   }
 
   const maximo = Math.max(...valores, 0);
+  const denso = etiquetas.length > 45;
   grafico.instancia = new Chart(canvas, {
     type: "bar",
     data: {
@@ -187,8 +189,8 @@ function dibujarGrafico(grafico) {
           data: valores,
           backgroundColor: c.principal,
           hoverBackgroundColor: c.secundario,
-          borderRadius: 4,
-          maxBarThickness: 52,
+          borderRadius: denso ? 2 : 4,
+          maxBarThickness: denso ? 12 : 52,
         },
       ],
     },
@@ -211,8 +213,9 @@ function dibujarGrafico(grafico) {
           ticks: {
             color: c.texto,
             maxRotation: 0,
-            autoSkip: false,
-            font: { size: 11 },
+            autoSkip: denso,
+            maxTicksLimit: denso ? 18 : undefined,
+            font: { size: denso ? 10 : 11 },
           },
           title: {
             display: Boolean(ejeX),
@@ -262,6 +265,7 @@ function crearTarjeta(meta, ancho) {
 }
 
 function bloqueConsulta(meta) {
+  if (!meta.consulta) return "";
   const fuentes = meta.fuentes || [];
   const enlaces = fuentes
     .map((fuente) => {
@@ -410,7 +414,41 @@ function renderTabla(contenedor, datos, meta) {
 
 /* ---------- vista gráfico ---------- */
 
+const ETIQUETAS_PERIODO = {
+  anio: "Año",
+  lustro: "Lustro",
+  decada: "Década",
+};
+
+const EJES_PERIODO = {
+  anio: "Año",
+  lustro: "Lustro (año inicial)",
+  decada: "Década (año inicial)",
+};
+
 function renderGrafico(contenedor, datos, meta) {
+  const series = datos.series || null;
+  const claves = series ? meta.series || Object.keys(series) : [];
+  const activa = series ? meta.porDefecto || claves[0] : "";
+
+  let barraOpciones = null;
+  if (series) {
+    barraOpciones = document.createElement("div");
+    barraOpciones.className = "opciones";
+    barraOpciones.setAttribute("role", "group");
+    barraOpciones.setAttribute("aria-label", "Agrupar por período");
+    for (const clave of claves) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "opcion";
+      boton.dataset.clave = clave;
+      boton.textContent = ETIQUETAS_PERIODO[clave] || clave;
+      boton.setAttribute("aria-pressed", String(clave === activa));
+      barraOpciones.append(boton);
+    }
+    contenedor.append(barraOpciones);
+  }
+
   const envoltura = document.createElement("div");
   envoltura.className =
     "grafico" + (meta.tipo === "barras" ? " grafico--alto" : "");
@@ -420,14 +458,31 @@ function renderGrafico(contenedor, datos, meta) {
 
   const grafico = {
     canvas,
-    filas: datos.filas,
+    clave: activa,
+    filas: series ? series[activa] : datos.filas,
     tipo: meta.tipo,
-    ejeX: meta.ejeX || "",
+    ejeX: series ? EJES_PERIODO[activa] || "" : meta.ejeX || "",
     ejeY: meta.ejeY || "",
     instancia: null,
   };
   graficos.push(grafico);
   dibujarGrafico(grafico);
+
+  if (barraOpciones) {
+    barraOpciones.addEventListener("click", (evento) => {
+      const boton = evento.target.closest("button");
+      if (!boton || boton.dataset.clave === grafico.clave) return;
+      const clave = boton.dataset.clave;
+      grafico.clave = clave;
+      grafico.filas = series[clave];
+      grafico.ejeX = EJES_PERIODO[clave] || "";
+      for (const otro of barraOpciones.children) {
+        otro.setAttribute("aria-pressed", String(otro.dataset.clave === clave));
+      }
+      if (grafico.instancia) grafico.instancia.destroy();
+      dibujarGrafico(grafico);
+    });
+  }
 
   const tarjeta = contenedor.closest(".tarjeta");
   tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
@@ -468,7 +523,7 @@ async function renderVista(contenedor, meta) {
     renderGrafico(cuerpo, datos, datos.meta);
   }
 
-  tarjeta.append(bloqueConsulta({ ...datos.meta, fuente: datos.meta.fuentes }));
+  tarjeta.insertAdjacentHTML("beforeend", bloqueConsulta(datos.meta));
   return tarjeta;
 }
 

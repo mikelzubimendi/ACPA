@@ -215,9 +215,7 @@ h1 {
 
 .grafico--alto {
   height: 380px;
-}
-
-.grafico--bajo {
+}.grafico--bajo {
   height: 260px;
 }
 
@@ -229,6 +227,37 @@ h1 {
   margin: 0.75rem 0 0;
   color: var(--suave);
   font-size: 0.82rem;
+}
+
+.opciones {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo);
+}
+
+.opcion {
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  color: var(--acento);
+}
+
+.opcion[aria-pressed="true"] {
+  background: var(--acento);
+  color: var(--panel);
 }
 
 .buscador {

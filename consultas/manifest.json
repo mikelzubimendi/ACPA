@@ -49,14 +49,15 @@
   ],
   "derivadas": [
     {
-      "id": "obras-por-decada",
+      "id": "obras-por-tiempo",
       "de": "obras",
-      "por": "decada",
+      "por": "tiempo",
       "campo": "fecha",
-      "titulo": "Cantidad de trabajos por década",
-      "descripcion": "Trabajos agrupados por década de publicación (P577).",
+      "granularidades": ["anio", "lustro", "decada"],
+      "porDefecto": "decada",
+      "titulo": "Cantidad de trabajos por período",
+      "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
       "tipo": "barras",
-      "ejeX": "Década",
       "ejeY": "Trabajos"
     },
     {
