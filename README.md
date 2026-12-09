@@ -35,6 +35,8 @@ scripts/
 datos/                 # snapshot de resultados (se versiona)
   obras.json
   obras-tipos.json
+  obras-idiomas.json
+  obras-total.json
   obras-por-tiempo.json
   obras-por-fuente.json
   resumen.json
@@ -103,7 +105,8 @@ bloquea la carga de los JSON.
 Tipos de vista disponibles: `tabla`, `barras`, `torta` (los gráficos se generan a partir
 de una vista existente, en la sección `derivadas`). Para distribuciones por una propiedad
 de Wikidata, como `P31`, se agrega `"agregar": "tipo"` a la vista y la consulta debe
-devolver `?item`, `?tipo` y `?tipoLabel`.
+devolver `?item`, `?tipo` y `?tipoLabel`. Se pueden excluir valores con `"excluir"`
+(lista de QID) y la distribución se ordena de mayor a menor.
 
 ### Buenas prácticas con WDQS
 

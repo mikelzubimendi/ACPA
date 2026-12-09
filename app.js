@@ -112,8 +112,29 @@ const etiquetasDeValor = {
   },
 };
 
+const centroTotal = {
+  id: "centroTotal",
+  afterDraw(grafico) {
+    const opciones = grafico.options.plugins.centroTotal;
+    if (!opciones?.activo) return;
+    const { ctx, chartArea } = grafico;
+    const x = (chartArea.left + chartArea.right) / 2;
+    const y = (chartArea.top + chartArea.bottom) / 2;
+    const c = colores();
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = c.texto;
+    ctx.font = "700 2.4rem ui-serif, Georgia, serif";
+    ctx.fillText(numero.format(opciones.valor), x, y - 8);
+    ctx.font = "600 0.82rem ui-sans-serif, system-ui, sans-serif";
+    ctx.fillText(opciones.etiqueta, x, y + 26);
+    ctx.restore();
+  },
+};
+
 if (typeof Chart !== "undefined" && Chart.register) {
-  Chart.register(etiquetasDeValor);
+  Chart.register(etiquetasDeValor, centroTotal);
 }
 
 function paleta() {
@@ -148,9 +169,15 @@ function dibujarGrafico(grafico) {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 350 },
-        cutout: "58%",
+        cutout: grafico.centro ? "72%" : "58%",
         plugins: {
+          centroTotal: {
+            activo: grafico.centro,
+            valor: total,
+            etiqueta: grafico.centroEtiqueta,
+          },
           legend: {
+            display: !grafico.centro,
             position: "bottom",
             labels: {
               color: c.texto,
@@ -463,6 +490,8 @@ function renderGrafico(contenedor, datos, meta) {
     tipo: meta.tipo,
     ejeX: series ? EJES_PERIODO[activa] || "" : meta.ejeX || "",
     ejeY: meta.ejeY || "",
+    centro: Boolean(meta.centro),
+    centroEtiqueta: meta.centroEtiqueta || "trabajos",
     instancia: null,
   };
   graficos.push(grafico);
@@ -512,7 +541,7 @@ async function renderVista(contenedor, meta) {
   const datos = await cargarJSON(`datos/${meta.id}.json`);
   const tarjeta = crearTarjeta(
     { ...datos.meta, titulo: meta.titulo, descripcion: meta.descripcion },
-    datos.meta.tipo === "torta",
+    datos.meta.tipo === "torta" || datos.meta.ancho === "mitad",
   );
   contenedor.append(tarjeta);
   const cuerpo = tarjeta.querySelector(".tarjeta__cuerpo");
@@ -564,9 +593,8 @@ async function iniciar() {
       .join("");
 
     contenedor.innerHTML = "";
-    const orden = { barras: 0, torta: 1, tabla: 2 };
     const vistas = [...resumen.vistas].sort(
-      (a, b) => (orden[a.tipo] ?? 1) - (orden[b.tipo] ?? 1),
+      (a, b) => (a.orden ?? 100) - (b.orden ?? 100),
     );
 
     for (const vista of vistas) {

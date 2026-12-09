@@ -150,7 +150,15 @@ def serie_temporal(
 def derivar(vista: dict, filas: list[dict]) -> dict:
     """Genera una serie agregada a partir de las filas de otra vista."""
     por = vista["por"]
-    campo = vista["campo"]
+    campo = vista.get("campo", "")
+
+    if por == "total":
+        return {
+            "filas": [
+                {"etiqueta": vista.get("etiqueta", "Trabajos"), "valor": len(filas)}
+            ],
+            "omitidos": 0,
+        }
 
     if por == "tiempo":
         granularidades = vista.get("granularidades", ["anio", "lustro", "decada"])
@@ -217,43 +225,51 @@ def etiquetas_wikidata(ids: set[str]) -> dict[str, str]:
     return etiquetas
 
 
-def agregar_por_tipo(
+def agregar_por_propiedad(
     conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
 ) -> tuple[list[dict], int, int, str]:
-    """Cuenta trabajos por tipo (P31), sin duplicar pares ítem-tipo.
+    """Cuenta trabajos por una propiedad (P31, P407…) sin duplicar pares.
 
-    Algunos endpoints no traducen las etiquetas de los tipos, así que las
-    que llegan como QID se resuelven contra la API de Wikidata.
+    La vista define el campo en ``agregar`` (por ejemplo ``tipo`` o ``idioma``)
+    y puede excluir valores con ``excluir`` (lista de QID). Algunos endpoints
+    no traducen las etiquetas, así que las que llegan como QID se resuelven
+    contra la API de Wikidata.
     """
+    campo = vista.get("agregar", "tipo")
+    campo_etiqueta = f"{campo}Label"
+    excluir = set(vista.get("excluir", []))
+
     pares: set[tuple[str, str]] = set()
     items: set[str] = set()
     etiquetas: dict[str, str] = {}
 
     for _, filas in conjuntos:
         for fila in filas:
-            item, tipo = fila.get("item"), fila.get("tipo")
-            if not item or not tipo:
+            item, valor = fila.get("item"), fila.get(campo)
+            if not item or not valor:
                 continue
-            pares.add((item, tipo))
+            if valor.rsplit("/", 1)[-1] in excluir:
+                continue
+            pares.add((item, valor))
             items.add(item)
-            etiqueta = fila.get("tipoLabel", "")
+            etiqueta = fila.get(campo_etiqueta, "")
             if etiqueta and not QID.match(etiqueta):
-                etiquetas[tipo] = etiqueta
+                etiquetas[valor] = etiqueta
             else:
-                etiquetas.setdefault(tipo, tipo.rsplit("/", 1)[-1])
+                etiquetas.setdefault(valor, valor.rsplit("/", 1)[-1])
 
     sin_traducir = {etiqueta for etiqueta in etiquetas.values() if QID.match(etiqueta)}
     if sin_traducir:
         resueltas = etiquetas_wikidata(sin_traducir)
-        for tipo, etiqueta in etiquetas.items():
+        for clave, etiqueta in etiquetas.items():
             if QID.match(etiqueta) and etiqueta in resueltas:
-                etiquetas[tipo] = resueltas[etiqueta]
+                etiquetas[clave] = resueltas[etiqueta]
 
-    conteo = collections.Counter(tipo for _, tipo in pares)
-    tipos_distintos = len(conteo)
+    conteo = collections.Counter(valor for _, valor in pares)
+    categorias = len(conteo)
     filas = [
-        {"etiqueta": etiquetas.get(tipo, tipo), "valor": cantidad}
-        for tipo, cantidad in conteo.most_common()
+        {"etiqueta": etiquetas.get(valor, valor), "valor": cantidad}
+        for valor, cantidad in conteo.most_common()
     ]
 
     maximo = vista.get("maxCategorias")
@@ -267,9 +283,9 @@ def agregar_por_tipo(
     if len(pares) > len(items):
         nota = (
             f"{len(items)} trabajos suman {len(pares)} clasificaciones: "
-            "algunos tienen más de un tipo."
+            "algunos tienen más de un valor."
         )
-    return filas, len(items), tipos_distintos, nota
+    return filas, len(items), categorias, nota
 
 
 def leer_consulta(archivo: str) -> str:
@@ -302,8 +318,10 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
 
     nota = ""
     categorias = 0
-    if vista.get("agregar") == "tipo":
-        filas, total, categorias, nota = agregar_por_tipo(conjuntos, vista)
+    if vista.get("agregar"):
+        filas, total, categorias, nota = agregar_por_propiedad(conjuntos, vista)
+        if vista.get("nota"):
+            nota = f"{vista['nota']} {nota}".strip()
     else:
         filas = fusionar(conjuntos, clave)
         total = len(filas)
@@ -321,6 +339,8 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
             "total": total,
             "categorias": categorias,
             "nota": nota,
+            "ancho": vista.get("ancho", ""),
+            "orden": vista.get("orden", 100),
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },
@@ -354,6 +374,10 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
                 "omitidos": serie["omitidos"],
                 "series": list(series) if series else [],
                 "porDefecto": por_defecto,
+                "ancho": derivada.get("ancho", ""),
+                "orden": derivada.get("orden", 100),
+                "centro": derivada.get("centro", False),
+                "centroEtiqueta": derivada.get("centroEtiqueta", "trabajos"),
                 "consulta": datos["meta"]["consulta"],
                 "fuentes": datos["meta"]["fuentes"],
             },
@@ -414,6 +438,7 @@ def main() -> int:
                 "tipo": datos["meta"]["tipo"],
                 "total": datos["meta"]["total"],
                 "categorias": datos["meta"].get("categorias", 0),
+                "orden": datos["meta"].get("orden", 100),
             }
         )
 
@@ -430,6 +455,7 @@ def main() -> int:
                     "descripcion": metas.get("descripcion", ""),
                     "tipo": metas["tipo"],
                     "total": metas["total"],
+                    "orden": metas.get("orden", 100),
                 }
             )
 

@@ -4,8 +4,8 @@
   "vistas": [
     {
       "id": "obras",
-      "titulo": "Obras sobre arqueología de la costa patagónica argentina",
-      "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
+      "orden": 90,
+      "titulo": "Obras sobre arqueología de la costa patagónica argentina",      "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
       "clave": "item",
       "archivo": "obras.rq",
@@ -28,13 +28,38 @@
     },
     {
       "id": "obras-tipos",
+      "orden": 20,
       "titulo": "Trabajos según tipo de publicación",
       "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
       "tipo": "torta",
       "clave": "item",
       "agregar": "tipo",
-      "maxCategorias": 6,
+      "excluir": ["Q47461344", "Q3331189"],
+      "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión».",
       "archivo": "tipos.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
+      ]
+    },
+    {
+      "id": "obras-idiomas",
+      "orden": 30,
+      "titulo": "Trabajos según idioma",
+      "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
+      "tipo": "barras",
+      "clave": "item",
+      "agregar": "idioma",
+      "ancho": "mitad",
+      "ejeX": "Idioma",
+      "ejeY": "Trabajos",
+      "archivo": "idiomas.rq",
       "fuentes": [
         {
           "nombre": "WDQS principal",
@@ -50,6 +75,7 @@
   "derivadas": [
     {
       "id": "obras-por-tiempo",
+      "orden": 10,
       "de": "obras",
       "por": "tiempo",
       "campo": "fecha",
@@ -62,6 +88,7 @@
     },
     {
       "id": "obras-por-fuente",
+      "orden": 40,
       "de": "obras",
       "por": "lista",
       "campo": "fuentes",
@@ -70,6 +97,18 @@
       "tipo": "torta",
       "ejeX": "Endpoint",
       "ejeY": "Obras"
+    },
+    {
+      "id": "obras-total",
+      "orden": 50,
+      "de": "obras",
+      "por": "total",
+      "etiqueta": "Trabajos",
+      "titulo": "Total de trabajos",
+      "descripcion": "Cantidad total de trabajos reunidos de los dos endpoints de WDQS.",
+      "tipo": "torta",
+      "centro": true,
+      "centroEtiqueta": "trabajos"
     }
   ]
 }

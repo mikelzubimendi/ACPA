@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-09T22:30:06+00:00",
+  "generado": "2026-12-09T22:47:24+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -9,29 +9,50 @@
       "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
       "total": 728,
-      "categorias": 0
+      "categorias": 0,
+      "orden": 90
     },
     {
       "id": "obras-tipos",
       "titulo": "Trabajos según tipo de publicación",
       "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
       "tipo": "torta",
+      "total": 727,
+      "categorias": 8,
+      "orden": 20
+    },
+    {
+      "id": "obras-idiomas",
+      "titulo": "Trabajos según idioma",
+      "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
+      "tipo": "barras",
       "total": 728,
-      "categorias": 10
+      "categorias": 5,
+      "orden": 30
     },
     {
       "id": "obras-por-tiempo",
       "titulo": "Cantidad de trabajos por período",
       "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
       "tipo": "barras",
-      "total": 728
+      "total": 728,
+      "orden": 10
     },
     {
       "id": "obras-por-fuente",
       "titulo": "Obras por endpoint",
       "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
       "tipo": "torta",
-      "total": 728
+      "total": 728,
+      "orden": 40
+    },
+    {
+      "id": "obras-total",
+      "titulo": "Total de trabajos",
+      "descripcion": "Cantidad total de trabajos reunidos de los dos endpoints de WDQS.",
+      "tipo": "torta",
+      "total": 728,
+      "orden": 50
     }
   ]
 }

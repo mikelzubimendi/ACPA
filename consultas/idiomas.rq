@@ -1,0 +1,11 @@
+# Idioma de la obra o del nombre (P407) de las obras cuyo tema principal
+# (P921) es "arqueología de la costa patagónica argentina" (Q115632712).
+#
+# El script une los pares ítem-idioma de los dos endpoints para no duplicar
+# y resuelve las etiquetas faltantes con la API de Wikidata.
+
+SELECT DISTINCT ?item ?idioma ?idiomaLabel WHERE {
+  ?item wdt:P921 wd:Q115632712 .
+  ?item wdt:P407 ?idioma .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}
