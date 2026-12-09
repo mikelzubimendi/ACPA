@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-09T22:59:05+00:00",
+  "generado": "2026-12-09T23:08:31+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -33,7 +33,7 @@
     {
       "id": "obras-idiomas-tiempo",
       "titulo": "Idioma de los trabajos en el tiempo",
-      "descripcion": "Trabajos por década e idioma (P577 y P407). Se puede ver el total de trabajos o la proporción de cada idioma por década.",
+      "descripcion": "Trabajos por período e idioma (P577 y P407). Se puede agrupar por lustro o década, y ver el total de trabajos o la proporción de cada idioma.",
       "tipo": "barras-apiladas",
       "total": 728,
       "categorias": 5,

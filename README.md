@@ -112,9 +112,10 @@ consulta debe devolver `?item`, `?tipo` y `?tipoLabel`. Se pueden excluir valore
 se ordena de mayor a menor.
 
 Para un cruce de una categoría con el tiempo, se usa `"cruce": { "campo": "idioma",
-"periodo": "fecha", "paso": 10 }`; la consulta debe devolver `?item`, `?idioma`,
-`?idiomaLabel` y `?fecha`. El gráfico apilado permite alternar entre valores totales y
-proporcionales por período.
+"periodos": { "decada": 10, "lustro": 5 } }`; la consulta debe devolver `?item`,
+`?idioma`, `?idiomaLabel` y `?fecha`. La vista declara `"periodos": ["lustro", "decada"]`
+y `"porDefecto": "decada"` para armar los botones. El gráfico apilado permite alternar
+el período y ver valores totales o proporcionales.
 
 ### Buenas prácticas con WDQS
 

@@ -247,7 +247,7 @@ function dibujarApiladas(grafico) {
   const c = colores();
   const coloresSerie = paleta();
   const proporcional = grafico.modo === "proporcionales";
-  const totales = grafico.decadas.map((_, indice) =>
+  const totales = grafico.etiquetas.map((_, indice) =>
     grafico.series.reduce((suma, serie) => suma + serie.valores[indice], 0),
   );
   const formatoPorcentaje = (valor) =>
@@ -264,13 +264,13 @@ function dibujarApiladas(grafico) {
     ),
     backgroundColor: coloresSerie[indice % coloresSerie.length],
     stack: "serie",
-    maxBarThickness: 46,
+    maxBarThickness: grafico.etiquetas.length > 20 ? 26 : 46,
     borderRadius: 2,
   }));
 
   grafico.instancia = new Chart(grafico.canvas, {
     type: "bar",
-    data: { labels: grafico.decadas, datasets: conjuntos },
+    data: { labels: grafico.etiquetas, datasets: conjuntos },
     options: {
       responsive: true,
       maintainAspectRatio: false,
@@ -315,7 +315,7 @@ function dibujarApiladas(grafico) {
           ticks: {
             color: c.texto,
             maxRotation: 0,
-            autoSkip: false,
+            autoSkip: true,
             font: { size: 11 },
           },
           title: {
@@ -352,22 +352,53 @@ function renderApiladas(contenedor, datos, meta) {
     Array.isArray(meta.modos) && meta.modos.length
       ? meta.modos
       : ["totales", "proporcionales"];
-  const nombres = { totales: "Totales", proporcionales: "Proporcionales (%)" };
+  const nombresModo = { totales: "Totales", proporcionales: "Proporcionales (%)" };
 
-  const barra = document.createElement("div");
-  barra.className = "opciones";
-  barra.setAttribute("role", "group");
-  barra.setAttribute("aria-label", "Ver valores");
+  const disponibles = datos.periodos || {};
+  const periodos =
+    Array.isArray(meta.periodos) && meta.periodos.length
+      ? meta.periodos.filter((clave) => disponibles[clave])
+      : Object.keys(disponibles);
+  const porDefecto = periodos.includes(meta.porDefecto)
+    ? meta.porDefecto
+    : periodos[0];
+
+  const controles = document.createElement("div");
+  controles.className = "opciones-fila";
+
+  let barraPeriodos = null;
+  if (periodos.length > 1) {
+    barraPeriodos = document.createElement("div");
+    barraPeriodos.className = "opciones";
+    barraPeriodos.setAttribute("role", "group");
+    barraPeriodos.setAttribute("aria-label", "Agrupar por período");
+    for (const clave of periodos) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "opcion";
+      boton.dataset.periodo = clave;
+      boton.textContent = ETIQUETAS_PERIODO[clave] || clave;
+      boton.setAttribute("aria-pressed", String(clave === porDefecto));
+      barraPeriodos.append(boton);
+    }
+    controles.append(barraPeriodos);
+  }
+
+  const barraModos = document.createElement("div");
+  barraModos.className = "opciones";
+  barraModos.setAttribute("role", "group");
+  barraModos.setAttribute("aria-label", "Ver valores");
   for (const modo of modos) {
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "opcion";
     boton.dataset.modo = modo;
-    boton.textContent = nombres[modo] || modo;
+    boton.textContent = nombresModo[modo] || modo;
     boton.setAttribute("aria-pressed", String(modo === "totales"));
-    barra.append(boton);
+    barraModos.append(boton);
   }
-  contenedor.append(barra);
+  controles.append(barraModos);
+  contenedor.append(controles);
 
   const envoltura = document.createElement("div");
   envoltura.className = "grafico grafico--alto";
@@ -375,12 +406,14 @@ function renderApiladas(contenedor, datos, meta) {
   envoltura.append(canvas);
   contenedor.append(envoltura);
 
+  const fuente = disponibles[porDefecto] || { etiquetas: [], series: [] };
   const grafico = {
     canvas,
-    decadas: datos.decadas,
-    series: datos.series,
+    periodo: porDefecto,
+    etiquetas: fuente.etiquetas,
+    series: fuente.series,
     modo: "totales",
-    ejeX: meta.ejeX || "Década",
+    ejeX: EJES_PERIODO[porDefecto] || meta.ejeX || "",
     ejeY: meta.ejeY || "Trabajos",
     tipo: "barras-apiladas",
     instancia: null,
@@ -388,18 +421,42 @@ function renderApiladas(contenedor, datos, meta) {
   graficos.push(grafico);
   dibujarApiladas(grafico);
 
-  barra.addEventListener("click", (evento) => {
+  const refrescar = () => {
+    if (grafico.instancia) grafico.instancia.destroy();
+    dibujarApiladas(grafico);
+  };
+
+  if (barraPeriodos) {
+    barraPeriodos.addEventListener("click", (evento) => {
+      const boton = evento.target.closest("button");
+      if (!boton || boton.dataset.periodo === grafico.periodo) return;
+      const clave = boton.dataset.periodo;
+      if (!disponibles[clave]) return;
+      grafico.periodo = clave;
+      grafico.etiquetas = disponibles[clave].etiquetas;
+      grafico.series = disponibles[clave].series;
+      grafico.ejeX = EJES_PERIODO[clave] || meta.ejeX || "";
+      for (const otro of barraPeriodos.children) {
+        otro.setAttribute(
+          "aria-pressed",
+          String(otro.dataset.periodo === clave),
+        );
+      }
+      refrescar();
+    });
+  }
+
+  barraModos.addEventListener("click", (evento) => {
     const boton = evento.target.closest("button");
     if (!boton || boton.dataset.modo === grafico.modo) return;
     grafico.modo = boton.dataset.modo;
-    for (const otro of barra.children) {
+    for (const otro of barraModos.children) {
       otro.setAttribute(
         "aria-pressed",
         String(otro.dataset.modo === grafico.modo),
       );
     }
-    if (grafico.instancia) grafico.instancia.destroy();
-    dibujarApiladas(grafico);
+    refrescar();
   });
 
   const tarjeta = contenedor.closest(".tarjeta");

@@ -4,7 +4,7 @@
     "titulo": "Trabajos según tipo de publicación",
     "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
     "tipo": "torta",
-    "generado": "2026-12-09T22:59:10+00:00",
+    "generado": "2026-12-09T23:08:35+00:00",
     "total": 727,
     "categorias": 8,
     "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión». 727 trabajos suman 728 clasificaciones: algunos tienen más de un valor.",
@@ -13,6 +13,8 @@
     "ejeX": "",
     "ejeY": "",
     "modos": [],
+    "periodos": [],
+    "porDefecto": "",
     "consulta": "# Tipo de publicación (P31) de las obras cuyo tema principal (P921)\n# es \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# Se ejecuta en los dos endpoints; el script une los pares ítem-tipo\n# para no duplicar y resuelve las etiquetas faltantes con la API de Wikidata.\n\nSELECT DISTINCT ?item ?tipo ?tipoLabel WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P31 ?tipo .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {

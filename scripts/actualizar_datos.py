@@ -310,7 +310,8 @@ def cruzar_tiempo(
     """
     cruce = vista["cruce"]
     campo = cruce["campo"]
-    paso = int(cruce.get("paso", 10))
+    periodos = cruce.get("periodos") or {"decada": 10}
+    periodos = {clave: int(paso) for clave, paso in periodos.items()}
 
     pares: set[tuple[str, str]] = set()
     items: set[str] = set()
@@ -335,41 +336,49 @@ def cruzar_tiempo(
 
     resolver_etiquetas(etiquetas)
 
-    conteo: collections.Counter[tuple[int, str]] = collections.Counter()
-    for item, valor in pares:
-        anio = anios.get(item)
-        if anio is None:
-            continue
-        conteo[(anio - anio % paso, valor)] += 1
-
-    decadas = sorted({decada for decada, _ in conteo})
-    if decadas:
-        decadas = list(range(decadas[0], decadas[-1] + 1, paso))
-
     valores = {valor for _, valor in pares}
+    conteo_total = collections.Counter(
+        valor for item, valor in pares if item in anios
+    )
     orden = sorted(
         valores,
-        key=lambda valor: (
-            -sum(conteo[(decada, valor)] for decada in decadas),
-            etiquetas.get(valor, valor),
-        ),
+        key=lambda valor: (-conteo_total[valor], etiquetas.get(valor, valor)),
     )
-    series = [
-        {
-            "etiqueta": etiquetas.get(valor, valor),
-            "valores": [conteo[(decada, valor)] for decada in decadas],
+
+    salida: dict[str, dict] = {}
+    total = 0
+    for clave, paso in periodos.items():
+        conteo: collections.Counter[tuple[int, str]] = collections.Counter()
+        for item, valor in pares:
+            anio = anios.get(item)
+            if anio is None:
+                continue
+            conteo[(anio - anio % paso, valor)] += 1
+
+        cortes = sorted({corte for corte, _ in conteo})
+        if cortes:
+            cortes = list(range(cortes[0], cortes[-1] + 1, paso))
+
+        series = [
+            {
+                "etiqueta": etiquetas.get(valor, valor),
+                "valores": [conteo[(corte, valor)] for corte in cortes],
+            }
+            for valor in orden
+        ]
+        if clave == next(iter(periodos)):
+            total = sum(sum(serie["valores"]) for serie in series)
+        salida[clave] = {
+            "etiquetas": [str(corte) for corte in cortes],
+            "series": series,
         }
-        for valor in orden
-    ]
-    total = sum(sum(serie["valores"]) for serie in series)
 
     nota = ""
     if len(pares) > total:
         nota = "Algunos trabajos no tienen fecha válida y no se incluyen."
 
     return {
-        "decadas": [str(decada) for decada in decadas],
-        "series": series,
+        "periodos": salida,
         "total": total,
         "categorias": len(orden),
         "items": len(items),
@@ -419,7 +428,7 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
         nota = cruce["nota"]
         if vista.get("nota"):
             nota = f"{vista['nota']} {nota}".strip()
-        extra = {"decadas": cruce["decadas"], "series": cruce["series"]}
+        extra = {"periodos": cruce["periodos"]}
     elif vista.get("agregar"):
         filas, total, categorias, nota = agregar_por_propiedad(conjuntos, vista)
         items_con_dato = total
@@ -457,6 +466,8 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
             "ejeX": vista.get("ejeX", ""),
             "ejeY": vista.get("ejeY", ""),
             "modos": vista.get("modos", []),
+            "periodos": vista.get("periodos", []),
+            "porDefecto": vista.get("porDefecto", ""),
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },
