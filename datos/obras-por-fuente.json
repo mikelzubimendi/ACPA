@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "id": "obras-por-fuente",
+    "titulo": "Obras por endpoint",
+    "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
+    "tipo": "torta",
+    "generado": "2026-12-09T22:01:49+00:00",
+    "total": 728,
+    "ejeX": "Endpoint",
+    "ejeY": "Obras",
+    "origen": "obras",
+    "omitidos": 0
+  },
+  "filas": [
+    {
+      "etiqueta": "WDQS scholarly",
+      "valor": 632
+    },
+    {
+      "etiqueta": "WDQS principal",
+      "valor": 96
+    }
+  ]
+}

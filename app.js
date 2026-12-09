@@ -1,0 +1,454 @@
+const CLAVE_TEMA = "acp-tema";
+const numero = new Intl.NumberFormat("es-AR");
+const graficos = [];
+
+const $ = (selector, raiz = document) => raiz.querySelector(selector);
+
+/* ---------- utilidades ---------- */
+
+function esc(texto) {
+  return String(texto ?? "").replace(
+    /[&<>"']/g,
+    (caracter) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[caracter],
+  );
+}
+
+async function cargarJSON(ruta) {
+  const respuesta = await fetch(ruta);
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo cargar ${ruta} (HTTP ${respuesta.status})`);
+  }
+  return respuesta.json();
+}
+
+function qidDe(uri) {
+  if (!uri) return "";
+  return uri.replace(/^.*\//, "");
+}
+
+function formatoFecha(valor) {
+  if (!valor) return "—";
+  const iso = String(valor).slice(0, 10);
+  const partes = iso.split("-");
+  if (partes.length !== 3) return esc(valor);
+  const [anio, mes, dia] = partes;
+  if (mes === "01" && dia === "01") return anio;
+  return `${dia}/${mes}/${anio}`;
+}
+
+function formatoFechaHora(iso) {
+  if (!iso) return "";
+  const fecha = new Date(iso);
+  if (Number.isNaN(fecha.getTime())) return iso;
+  return fecha.toLocaleString("es-AR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/* ---------- tema ---------- */
+
+function temaPreferido() {
+  const guardado = localStorage.getItem(CLAVE_TEMA);
+  if (guardado === "claro" || guardado === "oscuro") return guardado;
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+}
+
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  localStorage.setItem(CLAVE_TEMA, tema);
+  const boton = $("#tema");
+  boton.textContent = tema === "oscuro" ? "☀️" : "🌙";
+  boton.setAttribute(
+    "aria-label",
+    tema === "oscuro" ? "Cambiar a tema claro" : "Cambiar a tema oscuro",
+  );
+  redibujarGraficos();
+}
+
+/* ---------- gráficos ---------- */
+
+function colores() {
+  const estilos = getComputedStyle(document.documentElement);
+  const leer = (nombre) => estilos.getPropertyValue(nombre).trim();
+  return {
+    principal: leer("--grafico"),
+    secundario: leer("--grafico-2"),
+    terciario: leer("--grafico-3"),
+    texto: leer("--suave"),
+    borde: leer("--borde"),
+    panel: leer("--panel"),
+  };
+}
+
+function dibujarGrafico(grafico) {
+  const { canvas, filas, tipo } = grafico;
+  const c = colores();
+  const etiquetas = filas.map((fila) => String(fila.etiqueta));
+  const valores = filas.map((fila) => Number(fila.valor));
+  const base = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 350 },
+    plugins: {
+      legend: { display: tipo === "torta", labels: { color: c.texto } },
+      tooltip: {
+        callbacks: {
+          label: (contexto) =>
+            ` ${numero.format(contexto.parsed.y ?? contexto.parsed)}`,
+        },
+      },
+    },
+  };
+
+  if (tipo === "torta") {
+    base.plugins.tooltip.callbacks.label = (contexto) =>
+      ` ${contexto.label}: ${numero.format(contexto.parsed)}`;
+    grafico.instancia = new Chart(canvas, {
+      type: "doughnut",
+      data: {
+        labels: etiquetas,
+        datasets: [
+          {
+            data: valores,
+            backgroundColor: [c.principal, c.secundario, c.terciario],
+            borderColor: c.panel,
+            borderWidth: 2,
+          },
+        ],
+      },
+      options: { ...base, cutout: "58%" },
+    });
+    return;
+  }
+
+  grafico.instancia = new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: etiquetas,
+      datasets: [
+        {
+          data: valores,
+          backgroundColor: c.principal,
+          hoverBackgroundColor: c.secundario,
+          borderRadius: 4,
+          maxBarThickness: 46,
+        },
+      ],
+    },
+    options: {
+      ...base,
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: c.texto, maxRotation: 0, autoSkipPadding: 12 },
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: c.borde },
+          ticks: { color: c.texto, precision: 0 },
+        },
+      },
+    },
+  });
+}
+
+function redibujarGraficos() {
+  for (const grafico of graficos) {
+    if (grafico.instancia) grafico.instancia.destroy();
+    dibujarGrafico(grafico);
+  }
+}
+
+/* ---------- tarjetas ---------- */
+
+function crearTarjeta(meta, ancho) {
+  const tarjeta = document.createElement("section");
+  tarjeta.className = "tarjeta" + (ancho ? " tarjeta--mitad" : "");
+  tarjeta.innerHTML = `
+    <div class="tarjeta__cabecera">
+      <h2>${esc(meta.titulo)}</h2>
+      <span class="tarjeta__conteo"></span>
+    </div>
+    <p class="tarjeta__descripcion">${esc(meta.descripcion || "")}</p>
+    <div class="tarjeta__cuerpo"></div>
+  `;
+  return tarjeta;
+}
+
+function bloqueConsulta(meta) {
+  const fuentes = meta.fuentes || [];
+  const enlaces = fuentes
+    .map((fuente) => {
+      const base = fuente.endpoint.replace(/\/sparql$/, "");
+      const url = `${base}/#${encodeURIComponent(meta.consulta || "")}`;
+      return `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(
+        fuente.nombre,
+      )}</a> · ${numero.format(fuente.filas)} filas</li>`;
+    })
+    .join("");
+
+  return `
+    <details class="consulta">
+      <summary>Consulta SPARQL</summary>
+      <pre><code>${esc(meta.consulta || "")}</code></pre>
+      <ul>${enlaces}</ul>
+    </details>
+  `;
+}
+
+/* ---------- vista tabla ---------- */
+
+function renderTabla(contenedor, datos, meta) {
+  const columnas = datos.columnas || [];
+  const estado = {
+    filas: [...datos.filas],
+    filtro: "",
+    campo: "fecha",
+    ascendente: false,
+  };
+
+  const buscador = document.createElement("input");
+  buscador.type = "search";
+  buscador.className = "buscador";
+  buscador.placeholder = `Buscar entre ${numero.format(datos.filas.length)} registros…`;
+  buscador.setAttribute("aria-label", "Buscar en la tabla");
+
+  const envoltura = document.createElement("div");
+  envoltura.className = "tabla-envoltura";
+
+  contenedor.append(buscador, envoltura);
+
+  function textoVisible(fila) {
+    return columnas
+      .map((columna) => {
+        const valor = fila[columna.campo];
+        return Array.isArray(valor) ? valor.join(" ") : String(valor ?? "");
+      })
+      .join(" ")
+      .toLowerCase();
+  }
+
+  function celda(fila, columna) {
+    const valor = fila[columna.campo];
+    if (valor === undefined || valor === null || valor === "") return "—";
+
+    if (columna.tipo === "lista") {
+      const valores = Array.isArray(valor) ? valor : [valor];
+      return esc(valores.join(", "));
+    }
+    if (columna.tipo === "doi") {
+      return `<a href="https://doi.org/${encodeURIComponent(
+        valor,
+      )}" target="_blank" rel="noopener">${esc(valor)}</a>`;
+    }
+    if (columna.tipo === "fecha") return formatoFecha(valor);
+    if (columna.enlace) {
+      const qid = qidDe(fila[columna.enlace]);
+      return `<a href="https://www.wikidata.org/wiki/${esc(
+        qid,
+      )}" target="_blank" rel="noopener">${esc(valor)}</a>`;
+    }
+    return esc(valor);
+  }
+
+  function dibujar() {
+    const visibles = estado.filas
+      .filter((fila) => textoVisible(fila).includes(estado.filtro))
+      .sort((a, b) => {
+        const va = String(a[estado.campo] ?? "");
+        const vb = String(b[estado.campo] ?? "");
+        return estado.ascendente
+          ? va.localeCompare(vb, "es", { numeric: true })
+          : vb.localeCompare(va, "es", { numeric: true });
+      });
+
+    const encabezados = columnas
+      .map((columna) => {
+        const flecha =
+          estado.campo === columna.campo ? (estado.ascendente ? " ↑" : " ↓") : "";
+        return `<th data-campo="${esc(columna.campo)}">${esc(
+          columna.titulo,
+        )}${flecha}</th>`;
+      })
+      .join("");
+
+    const filas = visibles
+      .map(
+        (fila) =>
+          `<tr>${columnas
+            .map((columna) => {
+              const clase =
+                columna.tipo === "fecha"
+                  ? "fecha"
+                  : columna.tipo === "lista"
+                    ? "fuente"
+                    : "";
+              return `<td class="${clase}">${celda(fila, columna)}</td>`;
+            })
+            .join("")}</tr>`,
+      )
+      .join("");
+
+    envoltura.innerHTML = visibles.length
+      ? `<table><thead><tr>${encabezados}</tr></thead><tbody>${filas}</tbody></table>`
+      : `<p class="vacio">No hay resultados para «${esc(estado.filtro)}».</p>`;
+
+    envoltura.querySelectorAll("th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const campo = th.dataset.campo;
+        if (estado.campo === campo) estado.ascendente = !estado.ascendente;
+        else {
+          estado.campo = campo;
+          estado.ascendente = true;
+        }
+        dibujar();
+      });
+    });
+
+    const conteo = contenedor.closest(".tarjeta").querySelector(".tarjeta__conteo");
+    conteo.textContent =
+      visibles.length === estado.filas.length
+        ? `${numero.format(visibles.length)} registros`
+        : `${numero.format(visibles.length)} de ${numero.format(
+            estado.filas.length,
+          )}`;
+  }
+
+  buscador.addEventListener("input", () => {
+    estado.filtro = buscador.value.trim().toLowerCase();
+    dibujar();
+  });
+
+  dibujar();
+}
+
+/* ---------- vista gráfico ---------- */
+
+function renderGrafico(contenedor, datos, meta) {
+  const envoltura = document.createElement("div");
+  envoltura.className =
+    "grafico" + (datos.filas.length > 14 ? " grafico--bajo" : "");
+  const canvas = document.createElement("canvas");
+  envoltura.append(canvas);
+  contenedor.append(envoltura);
+
+  const grafico = {
+    canvas,
+    filas: datos.filas,
+    tipo: meta.tipo,
+    instancia: null,
+  };
+  graficos.push(grafico);
+  dibujarGrafico(grafico);
+
+  const tarjeta = contenedor.closest(".tarjeta");
+  tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
+    meta.total,
+  )} en total`;
+
+  if (meta.omitidos) {
+    const nota = document.createElement("p");
+    nota.className = "tarjeta__descripcion";
+    nota.style.marginTop = "0.75rem";
+    nota.textContent = `${numero.format(
+      meta.omitidos,
+    )} registros sin fecha válida no se incluyen en el gráfico.`;
+    contenedor.append(nota);
+  }
+}
+
+/* ---------- orquestación ---------- */
+
+async function renderVista(contenedor, meta) {
+  const datos = await cargarJSON(`datos/${meta.id}.json`);
+  const tarjeta = crearTarjeta(
+    { ...datos.meta, titulo: meta.titulo, descripcion: meta.descripcion },
+    datos.meta.tipo !== "tabla",
+  );
+  contenedor.append(tarjeta);
+  const cuerpo = tarjeta.querySelector(".tarjeta__cuerpo");
+
+  if (datos.meta.tipo === "tabla") {
+    renderTabla(cuerpo, datos, datos.meta);
+  } else {
+    renderGrafico(cuerpo, datos, datos.meta);
+  }
+
+  tarjeta.append(bloqueConsulta({ ...datos.meta, fuente: datos.meta.fuentes }));
+  return tarjeta;
+}
+
+async function iniciar() {
+  aplicarTema(temaPreferido());
+  $("#tema").addEventListener("click", () => {
+    aplicarTema(
+      document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro",
+    );
+  });
+
+  const contenedor = $("#vistas");
+  try {
+    const resumen = await cargarJSON("datos/resumen.json");
+    const totales = $("#totales");
+    const obra = resumen.vistas.find((vista) => vista.id === "obras");
+    const fuentes = 2;
+
+    const tarjetas = [
+      { valor: numero.format(obra ? obra.total : 0), texto: "obras registradas" },
+      { valor: numero.format(fuentes), texto: "endpoints de WDQS" },
+      {
+        valor: numero.format(resumen.vistas.length),
+        texto: "visualizaciones",
+      },
+      {
+        valor: formatoFechaHora(resumen.generado),
+        texto: "última actualización",
+      },
+    ];
+
+    totales.innerHTML = tarjetas
+      .map(
+        (total) => `
+          <div class="total">
+            <span class="total__valor">${esc(total.valor)}</span>
+            <span class="total__texto">${esc(total.texto)}</span>
+          </div>`,
+      )
+      .join("");
+
+    contenedor.innerHTML = "";
+    const orden = { tabla: 1 };
+    const vistas = [...resumen.vistas].sort(
+      (a, b) => (orden[a.tipo] ?? 0) - (orden[b.tipo] ?? 0),
+    );
+
+    for (const vista of vistas) {
+      await renderVista(contenedor, vista);
+    }
+
+    $("#actualizado").textContent = `Datos actualizados el ${formatoFechaHora(
+      resumen.generado,
+    )}.`;
+  } catch (error) {
+    contenedor.innerHTML = `
+      <div class="error">
+        <strong>No se pudieron cargar los datos.</strong>
+        <p>${esc(error.message)}</p>
+        <p>Si abriste el archivo directamente, probá servir el sitio con
+        <code>python3 -m http.server</code>.</p>
+      </div>`;
+  }
+}
+
+iniciar();

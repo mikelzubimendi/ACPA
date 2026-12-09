@@ -1,0 +1,42 @@
+name: Actualizar datos de Wikidata
+
+on:
+  schedule:
+    # El día 1 de cada mes a las 06:00 UTC.
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: true
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Consultar WDQS y regenerar el snapshot
+        run: python3 scripts/actualizar_datos.py
+
+      - name: Confirmar cambios si los hay
+        run: |
+          if git diff --quiet -- datos/; then
+            echo "Sin cambios en los datos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          git commit -m "Actualizar datos de Wikidata ($(date -u +%Y-%m-%d))"
+          git push

@@ -1,0 +1,12 @@
+# Obras cuyo tema principal (P921) es
+# "arqueología de la costa patagónica argentina" (Q115632712).
+#
+# La misma consulta se ejecuta en los dos endpoints de WDQS
+# (principal y scholarly) y los resultados se unen por ?item.
+
+SELECT DISTINCT ?item ?itemLabel ?itemDescription ?fecha ?doi WHERE {
+  ?item wdt:P921 wd:Q115632712 .
+  OPTIONAL { ?item wdt:P577 ?fecha . }
+  OPTIONAL { ?item wdt:P356 ?doi . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}

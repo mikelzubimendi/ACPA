@@ -1,0 +1,125 @@
+# Arqueología de la costa patagónica argentina
+
+Tablero de datos abiertos que reúne las **obras y publicaciones de Wikidata** cuyo
+**tema principal** ([P921](https://www.wikidata.org/wiki/Property:P921)) es
+[**arqueología de la costa patagónica argentina** (Q115632712)](https://www.wikidata.org/wiki/Q115632712).
+
+Los datos se obtienen con SPARQL de **Wikidata Query Service (WDQS)**, se guardan como
+*[snapshot](#actualizar-los-datos)* en el repositorio y se visualizan en un sitio estático
+publicado con GitHub Pages.
+
+## Por qué dos endpoints
+
+La misma consulta se ejecuta en los dos servicios de consulta de Wikidata:
+
+| Endpoint | Obras únicas |
+| --- | ---: |
+| [`query-next.wikidata.org`](https://query-next.wikidata.org/) (principal) | 96 |
+| [`query-scholarly-next.wikidata.org`](https://query-scholarly-next.wikidata.org/) (scholarly) | 632 |
+| **Unión por ítem (QID)** | **728** |
+
+En la consulta de base los conjuntos resultaron **disjuntos**: ninguna obra aparece en
+los dos endpoints. Por eso el script une los resultados por `?item` en lugar de elegir uno.
+
+## Estructura
+
+```
+consultas/
+  manifest.json        # qué consultas se ejecutan, en qué endpoints y cómo se grafican
+  obras.rq             # consulta SPARQL base (P921 = Q115632712)
+scripts/
+  actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
+datos/                 # snapshot de resultados (se versiona)
+  obras.json
+  obras-por-decada.json
+  obras-por-fuente.json
+  resumen.json
+index.html
+styles.css
+app.js                 # tablero (JS vanilla + Chart.js por CDN)
+```
+
+## Actualizar los datos
+
+Requiere Python 3.9 o superior, sin dependencias externas:
+
+```bash
+python3 scripts/actualizar_datos.py
+```
+
+Opciones:
+
+```bash
+python3 scripts/actualizar_datos.py --listar        # ver las vistas disponibles
+python3 scripts/actualizar_datos.py --vista obras   # actualizar una sola vista
+```
+
+El script:
+
+1. lee `consultas/manifest.json`;
+2. ejecuta cada consulta en sus endpoints, con reintentos y un `User-Agent` identificable;
+3. une los resultados por la clave indicada (`item`), conservando la fecha más antigua y
+   registrando de qué endpoint proviene cada obra;
+4. escribe `datos/<vista>.json` y `datos/resumen.json`.
+
+## Ver el sitio localmente
+
+```bash
+python3 -m http.server 8000
+```
+
+Luego abrir <http://localhost:8000>. No abrir `index.html` con `file://`: el navegador
+bloquea la carga de los JSON.
+
+## Agregar una consulta o visualización
+
+1. Crear el archivo `.rq` en `consultas/` con la consulta SPARQL.
+2. Agregar una vista en `consultas/manifest.json`:
+
+```json
+{
+  "id": "sitios",
+  "titulo": "Sitios arqueológicos",
+  "descripcion": "…",
+  "tipo": "tabla",
+  "clave": "item",
+  "archivo": "sitios.rq",
+  "fuentes": [
+    { "nombre": "WDQS principal", "endpoint": "https://query-next.wikidata.org/sparql" },
+    { "nombre": "WDQS scholarly", "endpoint": "https://query-scholarly-next.wikidata.org/sparql" }
+  ],
+  "columnas": [
+    { "campo": "itemLabel", "titulo": "Nombre", "enlace": "item" }
+  ]
+}
+```
+
+3. Ejecutar `python3 scripts/actualizar_datos.py`.
+
+Tipos de vista disponibles: `tabla`, `barras`, `torta` (los gráficos se generan a partir
+de una vista existente, en la sección `derivadas`).
+
+### Buenas prácticas con WDQS
+
+- WDQS corta las consultas a los **60 segundos**. Conviene filtrar por área geográfica
+  (`wikibase:box`), por país o por fecha, y usar `LIMIT` en las pruebas.
+- Etiquetas: `SERVICE wikibase:label` solo cuando se necesiten, porque encarece la consulta.
+- Un `User-Agent` descriptivo es obligatorio por la política de Wikimedia.
+- Como el sitio usa un snapshot, una consulta lenta o caída de WDQS no rompe la página.
+
+## Publicación
+
+El flujo `.github/workflows/deploy.yml` publica el sitio en GitHub Pages en cada push a
+`main`. El flujo `.github/workflows/actualizar-datos.yml` puede refrescar el snapshot
+manualmente o una vez por mes y hacer commit de los cambios.
+
+Para publicar por primera vez:
+
+```bash
+git init
+git add .
+git commit -m "Tablero base: obras de Wikidata sobre arqueología de la costa patagónica"
+gh repo create arqueologia-costa-patagonica --public --source=. --push
+```
+
+Después, en **Settings → Pages**, elegir **GitHub Actions** como fuente.

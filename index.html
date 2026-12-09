@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arqueología de la costa patagónica argentina</title>
+    <meta
+      name="description"
+      content="Tablero de obras y publicaciones de Wikidata vinculadas a la arqueología de la costa patagónica argentina (Q115632712), con datos de WDQS y WDQS Scholarly."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__contenido">
+        <div>
+          <p class="etiqueta">Wikidata · SPARQL · WDQS</p>
+          <h1>Arqueología de la costa patagónica argentina</h1>
+          <p class="subtitulo">
+            Obras y publicaciones cuyo <strong>tema principal</strong> (P921) es
+            <a
+              href="https://www.wikidata.org/wiki/Q115632712"
+              target="_blank"
+              rel="noopener"
+              >Q115632712</a
+            >, reunidas desde los dos endpoints de Wikidata Query Service.
+          </p>
+        </div>
+        <button id="tema" class="boton-tema" type="button" aria-label="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section id="totales" class="totales" aria-label="Resumen"></section>
+
+      <div id="vistas" class="vistas" aria-live="polite">
+        <p class="cargando">Cargando datos…</p>
+      </div>
+
+      <footer class="pie">
+        <p id="actualizado"></p>
+        <p>
+          Datos de
+          <a href="https://query.wikidata.org/" target="_blank" rel="noopener"
+            >Wikidata Query Service</a
+          >. Proyecto de visualización de datos abiertos.
+        </p>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
