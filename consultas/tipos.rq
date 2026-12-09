@@ -1,0 +1,11 @@
+# Tipo de publicación (P31) de las obras cuyo tema principal (P921)
+# es "arqueología de la costa patagónica argentina" (Q115632712).
+#
+# Se ejecuta en los dos endpoints; el script une los pares ítem-tipo
+# para no duplicar y resuelve las etiquetas faltantes con la API de Wikidata.
+
+SELECT DISTINCT ?item ?tipo ?tipoLabel WHERE {
+  ?item wdt:P921 wd:Q115632712 .
+  ?item wdt:P31 ?tipo .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}

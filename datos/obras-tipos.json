@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "id": "obras-tipos",
+    "titulo": "Trabajos según tipo de publicación",
+    "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
+    "tipo": "torta",
+    "generado": "2026-12-09T22:23:15+00:00",
+    "total": 728,
+    "categorias": 10,
+    "nota": "728 trabajos suman 731 clasificaciones: algunos tienen más de un tipo.",
+    "consulta": "# Tipo de publicación (P31) de las obras cuyo tema principal (P921)\n# es \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# Se ejecuta en los dos endpoints; el script une los pares ítem-tipo\n# para no duplicar y resuelve las etiquetas faltantes con la API de Wikidata.\n\nSELECT DISTINCT ?item ?tipo ?tipoLabel WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P31 ?tipo .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
+    "fuentes": [
+      {
+        "nombre": "WDQS principal",
+        "endpoint": "https://query-next.wikidata.org/sparql",
+        "filas": 97
+      },
+      {
+        "nombre": "WDQS scholarly",
+        "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
+        "filas": 634
+      }
+    ]
+  },
+  "columnas": [],
+  "filas": [
+    {
+      "etiqueta": "artículo científico",
+      "valor": 417
+    },
+    {
+      "etiqueta": "comunicación científica",
+      "valor": 170
+    },
+    {
+      "etiqueta": "capítulo de libro académico",
+      "valor": 74
+    },
+    {
+      "etiqueta": "tesis doctoral",
+      "valor": 38
+    },
+    {
+      "etiqueta": "libro científico",
+      "valor": 16
+    },
+    {
+      "etiqueta": "Otros",
+      "valor": 16
+    }
+  ]
+}

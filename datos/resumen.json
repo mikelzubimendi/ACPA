@@ -1,14 +1,23 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-09T22:13:13+00:00",
+  "generado": "2026-12-09T22:23:11+00:00",
   "vistas": [
     {
       "id": "obras",
       "titulo": "Obras sobre arqueología de la costa patagónica argentina",
       "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
-      "total": 728
+      "total": 728,
+      "categorias": 0
+    },
+    {
+      "id": "obras-tipos",
+      "titulo": "Trabajos según tipo de publicación",
+      "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
+      "tipo": "torta",
+      "total": 728,
+      "categorias": 10
     },
     {
       "id": "obras-por-decada",

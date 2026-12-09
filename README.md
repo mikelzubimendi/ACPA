@@ -29,10 +29,12 @@ los dos endpoints. Por eso el script une los resultados por `?item` en lugar de 
 consultas/
   manifest.json        # qué consultas se ejecutan, en qué endpoints y cómo se grafican
   obras.rq             # consulta SPARQL base (P921 = Q115632712)
+  tipos.rq             # tipo de publicación (P31) de cada trabajo
 scripts/
   actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
 datos/                 # snapshot de resultados (se versiona)
   obras.json
+  obras-tipos.json
   obras-por-decada.json
   obras-por-fuente.json
   resumen.json
@@ -99,7 +101,9 @@ bloquea la carga de los JSON.
 3. Ejecutar `python3 scripts/actualizar_datos.py`.
 
 Tipos de vista disponibles: `tabla`, `barras`, `torta` (los gráficos se generan a partir
-de una vista existente, en la sección `derivadas`).
+de una vista existente, en la sección `derivadas`). Para distribuciones por una propiedad
+de Wikidata, como `P31`, se agrega `"agregar": "tipo"` a la vista y la consulta debe
+devolver `?item`, `?tipo` y `?tipoLabel`.
 
 ### Buenas prácticas con WDQS
 

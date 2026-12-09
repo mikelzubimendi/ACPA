@@ -115,29 +115,21 @@ if (typeof Chart !== "undefined" && Chart.register) {
   Chart.register(etiquetasDeValor);
 }
 
+function paleta() {
+  const estilos = getComputedStyle(document.documentElement);
+  return [1, 2, 3, 4, 5, 6]
+    .map((indice) => estilos.getPropertyValue(`--grafico-${indice}`).trim())
+    .filter(Boolean);
+}
+
 function dibujarGrafico(grafico) {
   const { canvas, filas, tipo, ejeX, ejeY } = grafico;
   const c = colores();
   const etiquetas = filas.map((fila) => String(fila.etiqueta));
   const valores = filas.map((fila) => Number(fila.valor));
-  const base = {
-    responsive: true,
-    maintainAspectRatio: false,
-    animation: { duration: 350 },
-    plugins: {
-      legend: { display: tipo === "torta", labels: { color: c.texto } },
-      tooltip: {
-        callbacks: {
-          label: (contexto) =>
-            ` ${numero.format(contexto.parsed.y ?? contexto.parsed)}`,
-        },
-      },
-    },
-  };
+  const total = valores.reduce((suma, valor) => suma + valor, 0);
 
   if (tipo === "torta") {
-    base.plugins.tooltip.callbacks.label = (contexto) =>
-      ` ${contexto.label}: ${numero.format(contexto.parsed)}`;
     grafico.instancia = new Chart(canvas, {
       type: "doughnut",
       data: {
@@ -145,13 +137,42 @@ function dibujarGrafico(grafico) {
         datasets: [
           {
             data: valores,
-            backgroundColor: [c.principal, c.secundario, c.terciario],
+            backgroundColor: paleta(),
             borderColor: c.panel,
             borderWidth: 2,
           },
         ],
       },
-      options: { ...base, cutout: "58%" },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 350 },
+        cutout: "58%",
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: {
+              color: c.texto,
+              boxWidth: 10,
+              boxHeight: 10,
+              font: { size: 11 },
+              padding: 10,
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label(contexto) {
+                const porcentaje = total
+                  ? ((contexto.parsed / total) * 100).toFixed(1).replace(".", ",")
+                  : "0";
+                return ` ${contexto.label}: ${numero.format(
+                  contexto.parsed,
+                )} (${porcentaje}%)`;
+              },
+            },
+          },
+        },
+      },
     });
     return;
   }
@@ -172,8 +193,18 @@ function dibujarGrafico(grafico) {
       ],
     },
     options: {
-      ...base,
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 350 },
       layout: { padding: { top: 22 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (contexto) => ` ${numero.format(contexto.parsed.y)}`,
+          },
+        },
+      },
       scales: {
         x: {
           grid: { display: false },
@@ -403,13 +434,19 @@ function renderGrafico(contenedor, datos, meta) {
     meta.total,
   )} en total`;
 
+  const notas = [];
+  if (meta.nota) notas.push(meta.nota);
   if (meta.omitidos) {
+    notas.push(
+      `${numero.format(
+        meta.omitidos,
+      )} registros sin fecha válida no se incluyen en el gráfico.`,
+    );
+  }
+  for (const texto of notas) {
     const nota = document.createElement("p");
-    nota.className = "tarjeta__descripcion";
-    nota.style.marginTop = "0.75rem";
-    nota.textContent = `${numero.format(
-      meta.omitidos,
-    )} registros sin fecha válida no se incluyen en el gráfico.`;
+    nota.className = "nota";
+    nota.textContent = texto;
     contenedor.append(nota);
   }
 }
@@ -448,18 +485,16 @@ async function iniciar() {
     const resumen = await cargarJSON("datos/resumen.json");
     const totales = $("#totales");
     const obra = resumen.vistas.find((vista) => vista.id === "obras");
-    const fuentes = 2;
+    const tipos = resumen.vistas.find((vista) => vista.id === "obras-tipos");
 
     const tarjetas = [
-      { valor: numero.format(obra ? obra.total : 0), texto: "obras registradas" },
-      { valor: numero.format(fuentes), texto: "endpoints de WDQS" },
       {
-        valor: numero.format(resumen.vistas.length),
-        texto: "visualizaciones",
+        valor: numero.format(obra ? obra.total : 0),
+        texto: "trabajos registrados",
       },
       {
-        valor: formatoFechaHora(resumen.generado),
-        texto: "última actualización",
+        valor: numero.format(tipos ? tipos.categorias : 0),
+        texto: "tipos de publicación",
       },
     ];
 
@@ -474,9 +509,9 @@ async function iniciar() {
       .join("");
 
     contenedor.innerHTML = "";
-    const orden = { tabla: 1 };
+    const orden = { barras: 0, torta: 1, tabla: 2 };
     const vistas = [...resumen.vistas].sort(
-      (a, b) => (orden[a.tipo] ?? 0) - (orden[b.tipo] ?? 0),
+      (a, b) => (orden[a.tipo] ?? 1) - (orden[b.tipo] ?? 1),
     );
 
     for (const vista of vistas) {

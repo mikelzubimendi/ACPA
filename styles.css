@@ -9,6 +9,10 @@
   --grafico: #0f766e;
   --grafico-2: #b45309;
   --grafico-3: #475569;
+  --grafico-1: #0f766e;
+  --grafico-4: #9f1239;
+  --grafico-5: #4338ca;
+  --grafico-6: #4d7c0f;
   --sombra: 0 1px 2px rgba(31, 27, 22, 0.06), 0 8px 24px rgba(31, 27, 22, 0.06);
   --radio: 14px;
 }
@@ -24,6 +28,10 @@
   --grafico: #5eead4;
   --grafico-2: #f3b562;
   --grafico-3: #94a3b8;
+  --grafico-1: #5eead4;
+  --grafico-4: #fda4af;
+  --grafico-5: #a5b4fc;
+  --grafico-6: #bef264;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -213,6 +221,16 @@ h1 {
   height: 260px;
 }
 
+.tarjeta--mitad .grafico {
+  height: 360px;
+}
+
+.nota {
+  margin: 0.75rem 0 0;
+  color: var(--suave);
+  font-size: 0.82rem;
+}
+
 .buscador {
   width: 100%;
   margin-bottom: 0.9rem;
@@ -345,6 +363,12 @@ td.fuente {
 
 .pie p {
   margin: 0.2rem 0;
+}
+
+.pie__actualizado {
+  margin-top: 0.6rem !important;
+  font-size: 0.75rem;
+  opacity: 0.85;
 }
 
 .cargando {

@@ -15,9 +15,11 @@ No usa dependencias externas: solo la biblioteca estándar.
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -36,6 +38,8 @@ USER_AGENT = (
 
 FORMATO = "application/sparql-results+json"
 ESPERA_MAX = 120
+API_WIKIDATA = "https://www.wikidata.org/w/api.php"
+QID = re.compile(r"^Q\d+$")
 
 
 def consultar(endpoint: str, consulta: str, intentos: int = 3) -> dict:
@@ -157,6 +161,93 @@ def derivar(vista: dict, filas: list[dict]) -> list[dict]:
     }
 
 
+def pedir_json(url: str) -> dict:
+    """Hace un pedido GET y devuelve el JSON de respuesta."""
+    pedido = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
+    )
+    with urllib.request.urlopen(pedido, timeout=ESPERA_MAX) as respuesta:
+        return json.load(respuesta)
+
+
+def etiquetas_wikidata(ids: set[str]) -> dict[str, str]:
+    """Resuelve etiquetas (es, luego en) para un conjunto de QID."""
+    etiquetas: dict[str, str] = {}
+    pendientes = sorted(ids)
+    for inicio in range(0, len(pendientes), 50):
+        parametros = urllib.parse.urlencode(
+            {
+                "action": "wbgetentities",
+                "ids": "|".join(pendientes[inicio : inicio + 50]),
+                "props": "labels",
+                "languages": "es|en",
+                "format": "json",
+            }
+        )
+        datos = pedir_json(f"{API_WIKIDATA}?{parametros}")
+        for qid, entidad in datos.get("entities", {}).items():
+            textos = entidad.get("labels", {})
+            etiqueta = (textos.get("es") or textos.get("en") or {}).get("value")
+            if etiqueta:
+                etiquetas[qid] = etiqueta
+    return etiquetas
+
+
+def agregar_por_tipo(
+    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
+) -> tuple[list[dict], int, int, str]:
+    """Cuenta trabajos por tipo (P31), sin duplicar pares ítem-tipo.
+
+    Algunos endpoints no traducen las etiquetas de los tipos, así que las
+    que llegan como QID se resuelven contra la API de Wikidata.
+    """
+    pares: set[tuple[str, str]] = set()
+    items: set[str] = set()
+    etiquetas: dict[str, str] = {}
+
+    for _, filas in conjuntos:
+        for fila in filas:
+            item, tipo = fila.get("item"), fila.get("tipo")
+            if not item or not tipo:
+                continue
+            pares.add((item, tipo))
+            items.add(item)
+            etiqueta = fila.get("tipoLabel", "")
+            if etiqueta and not QID.match(etiqueta):
+                etiquetas[tipo] = etiqueta
+            else:
+                etiquetas.setdefault(tipo, tipo.rsplit("/", 1)[-1])
+
+    sin_traducir = {etiqueta for etiqueta in etiquetas.values() if QID.match(etiqueta)}
+    if sin_traducir:
+        resueltas = etiquetas_wikidata(sin_traducir)
+        for tipo, etiqueta in etiquetas.items():
+            if QID.match(etiqueta) and etiqueta in resueltas:
+                etiquetas[tipo] = resueltas[etiqueta]
+
+    conteo = collections.Counter(tipo for _, tipo in pares)
+    tipos_distintos = len(conteo)
+    filas = [
+        {"etiqueta": etiquetas.get(tipo, tipo), "valor": cantidad}
+        for tipo, cantidad in conteo.most_common()
+    ]
+
+    maximo = vista.get("maxCategorias")
+    if maximo and len(filas) > maximo:
+        resto = filas[maximo - 1 :]
+        filas = filas[: maximo - 1] + [
+            {"etiqueta": "Otros", "valor": sum(fila["valor"] for fila in resto)}
+        ]
+
+    nota = ""
+    if len(pares) > len(items):
+        nota = (
+            f"{len(items)} trabajos suman {len(pares)} clasificaciones: "
+            "algunos tienen más de un tipo."
+        )
+    return filas, len(items), tipos_distintos, nota
+
+
 def leer_consulta(archivo: str) -> str:
     ruta = CONSULTAS / archivo
     if not ruta.exists():
@@ -185,10 +276,16 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
             }
         )
 
-    filas = fusionar(conjuntos, clave)
-    if vista.get("ordenarPor"):
-        campo = vista["ordenarPor"]
-        filas.sort(key=lambda r: r.get(campo, ""), reverse=True)
+    nota = ""
+    categorias = 0
+    if vista.get("agregar") == "tipo":
+        filas, total, categorias, nota = agregar_por_tipo(conjuntos, vista)
+    else:
+        filas = fusionar(conjuntos, clave)
+        total = len(filas)
+        if vista.get("ordenarPor"):
+            campo = vista["ordenarPor"]
+            filas.sort(key=lambda r: r.get(campo, ""), reverse=True)
 
     datos = {
         "meta": {
@@ -197,7 +294,9 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
             "descripcion": vista.get("descripcion", ""),
             "tipo": vista.get("tipo", "tabla"),
             "generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "total": len(filas),
+            "total": total,
+            "categorias": categorias,
+            "nota": nota,
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },
@@ -226,7 +325,7 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
         }
         escribir(derivada["id"], derivada_datos)
 
-    print(f"  ✓ {len(filas)} registros únicos\n")
+    print(f"  ✓ {total} registros únicos\n")
     return datos
 
 
@@ -276,6 +375,7 @@ def main() -> int:
                 "descripcion": datos["meta"]["descripcion"],
                 "tipo": datos["meta"]["tipo"],
                 "total": datos["meta"]["total"],
+                "categorias": datos["meta"].get("categorias", 0),
             }
         )
 

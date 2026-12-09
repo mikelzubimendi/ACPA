@@ -25,6 +25,26 @@
         { "campo": "doi", "titulo": "DOI", "tipo": "doi" },
         { "campo": "fuentes", "titulo": "Fuente", "tipo": "lista" }
       ]
+    },
+    {
+      "id": "obras-tipos",
+      "titulo": "Trabajos según tipo de publicación",
+      "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
+      "tipo": "torta",
+      "clave": "item",
+      "agregar": "tipo",
+      "maxCategorias": 6,
+      "archivo": "tipos.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
+      ]
     }
   ],
   "derivadas": [
