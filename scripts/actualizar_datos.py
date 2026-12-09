@@ -417,6 +417,8 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
         categorias = cruce["categorias"]
         items_con_dato = cruce["items"]
         nota = cruce["nota"]
+        if vista.get("nota"):
+            nota = f"{vista['nota']} {nota}".strip()
         extra = {"decadas": cruce["decadas"], "series": cruce["series"]}
     elif vista.get("agregar"):
         filas, total, categorias, nota = agregar_por_propiedad(conjuntos, vista)

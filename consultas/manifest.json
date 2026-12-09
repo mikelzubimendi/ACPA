@@ -82,6 +82,7 @@
       "clave": "item",
       "base": "obras",
       "cruce": { "campo": "idioma", "periodo": "fecha", "paso": 10 },
+      "nota": "La década de 2020 está incompleta: los datos llegan hasta 2026.",
       "ejeX": "Década",
       "ejeY": "Trabajos",
       "archivo": "idiomas-tiempo.rq",
