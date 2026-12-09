@@ -4,7 +4,7 @@
   "vistas": [
     {
       "id": "obras",
-      "orden": 90,
+      "orden": 100,
       "titulo": "Obras sobre arqueología de la costa patagónica argentina",      "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
       "clave": "item",
@@ -34,6 +34,7 @@
       "tipo": "torta",
       "clave": "item",
       "agregar": "tipo",
+      "ancho": "mitad",
       "excluir": ["Q47461344", "Q3331189"],
       "etiquetas": { "Q1907875": "tesis de maestría" },
       "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión».",
@@ -71,6 +72,29 @@
           "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
         }
       ]
+    },
+    {
+      "id": "obras-idiomas-tiempo",
+      "orden": 35,
+      "titulo": "Idioma de los trabajos en el tiempo",
+      "descripcion": "Trabajos por década e idioma (P577 y P407). Se puede ver el total de trabajos o la proporción de cada idioma por década.",
+      "tipo": "barras-apiladas",
+      "clave": "item",
+      "base": "obras",
+      "cruce": { "campo": "idioma", "periodo": "fecha", "paso": 10 },
+      "ejeX": "Década",
+      "ejeY": "Trabajos",
+      "archivo": "idiomas-tiempo.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
+      ]
     }
   ],
   "derivadas": [
@@ -89,7 +113,7 @@
     },
     {
       "id": "obras-por-fuente",
-      "orden": 40,
+      "orden": 95,
       "de": "obras",
       "por": "lista",
       "campo": "fuentes",
@@ -98,18 +122,6 @@
       "tipo": "torta",
       "ejeX": "Endpoint",
       "ejeY": "Obras"
-    },
-    {
-      "id": "obras-total",
-      "orden": 50,
-      "de": "obras",
-      "por": "total",
-      "etiqueta": "Trabajos",
-      "titulo": "Total de trabajos",
-      "descripcion": "Cantidad total de trabajos reunidos de los dos endpoints de WDQS.",
-      "tipo": "torta",
-      "centro": true,
-      "centroEtiqueta": "trabajos"
     }
   ]
 }

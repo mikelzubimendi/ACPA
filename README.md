@@ -30,13 +30,15 @@ consultas/
   manifest.json        # qué consultas se ejecutan, en qué endpoints y cómo se grafican
   obras.rq             # consulta SPARQL base (P921 = Q115632712)
   tipos.rq             # tipo de publicación (P31) de cada trabajo
+  idiomas.rq           # idioma de la obra o del nombre (P407)
+  idiomas-tiempo.rq    # cruce de idioma (P407) y fecha (P577)
 scripts/
   actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
 datos/                 # snapshot de resultados (se versiona)
   obras.json
   obras-tipos.json
   obras-idiomas.json
-  obras-total.json
+  obras-idiomas-tiempo.json
   obras-por-tiempo.json
   obras-por-fuente.json
   resumen.json
@@ -102,11 +104,17 @@ bloquea la carga de los JSON.
 
 3. Ejecutar `python3 scripts/actualizar_datos.py`.
 
-Tipos de vista disponibles: `tabla`, `barras`, `torta` (los gráficos se generan a partir
-de una vista existente, en la sección `derivadas`). Para distribuciones por una propiedad
-de Wikidata, como `P31`, se agrega `"agregar": "tipo"` a la vista y la consulta debe
-devolver `?item`, `?tipo` y `?tipoLabel`. Se pueden excluir valores con `"excluir"`
-(lista de QID) y la distribución se ordena de mayor a menor.
+Tipos de vista disponibles: `tabla`, `barras`, `torta` y `barras-apiladas`. Los gráficos
+se generan a partir de una vista existente, en la sección `derivadas`. Para distribuciones
+por una propiedad de Wikidata, como `P31`, se agrega `"agregar": "tipo"` a la vista y la
+consulta debe devolver `?item`, `?tipo` y `?tipoLabel`. Se pueden excluir valores con
+`"excluir"` (lista de QID), renombrar con `"etiquetas"` (QID → texto) y la distribución
+se ordena de mayor a menor.
+
+Para un cruce de una categoría con el tiempo, se usa `"cruce": { "campo": "idioma",
+"periodo": "fecha", "paso": 10 }`; la consulta debe devolver `?item`, `?idioma`,
+`?idiomaLabel` y `?fecha`. El gráfico apilado permite alternar entre valores totales y
+proporcionales por período.
 
 ### Buenas prácticas con WDQS
 

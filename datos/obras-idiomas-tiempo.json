@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "id": "obras-idiomas-tiempo",
+    "titulo": "Idioma de los trabajos en el tiempo",
+    "descripcion": "Trabajos por década e idioma (P577 y P407). Se puede ver el total de trabajos o la proporción de cada idioma por década.",
+    "tipo": "barras-apiladas",
+    "generado": "2026-12-09T22:58:04+00:00",
+    "total": 728,
+    "categorias": 5,
+    "nota": "",
+    "ancho": "",
+    "orden": 35,
+    "ejeX": "Década",
+    "ejeY": "Trabajos",
+    "modos": [],
+    "consulta": "# Cruce de idioma (P407) y fecha de publicación (P577) de las obras cuyo\n# tema principal (P921) es \"arqueología de la costa patagónica argentina\"\n# (Q115632712).\n#\n# El script toma la fecha más antigua de cada obra, une los pares\n# ítem-idioma de los dos endpoints y arma la serie por década.\n\nSELECT DISTINCT ?item ?idioma ?idiomaLabel ?fecha WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P407 ?idioma .\n  ?item wdt:P577 ?fecha .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
+    "fuentes": [
+      {
+        "nombre": "WDQS principal",
+        "endpoint": "https://query-next.wikidata.org/sparql",
+        "filas": 97
+      },
+      {
+        "nombre": "WDQS scholarly",
+        "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
+        "filas": 637
+      }
+    ]
+  },
+  "columnas": [],
+  "filas": [],
+  "decadas": [
+    "1860",
+    "1870",
+    "1880",
+    "1890",
+    "1900",
+    "1910",
+    "1920",
+    "1930",
+    "1940",
+    "1950",
+    "1960",
+    "1970",
+    "1980",
+    "1990",
+    "2000",
+    "2010",
+    "2020"
+  ],
+  "series": [
+    {
+      "etiqueta": "español",
+      "valores": [
+        0,
+        3,
+        1,
+        0,
+        5,
+        5,
+        7,
+        10,
+        7,
+        9,
+        14,
+        11,
+        16,
+        28,
+        161,
+        273,
+        73
+      ]
+    },
+    {
+      "etiqueta": "inglés",
+      "valores": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        13,
+        56,
+        22
+      ]
+    },
+    {
+      "etiqueta": "italiano",
+      "valores": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "etiqueta": "francés",
+      "valores": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "etiqueta": "alemán",
+      "valores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

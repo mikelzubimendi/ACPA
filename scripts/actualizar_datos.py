@@ -225,6 +225,17 @@ def etiquetas_wikidata(ids: set[str]) -> dict[str, str]:
     return etiquetas
 
 
+def resolver_etiquetas(etiquetas: dict[str, str]) -> None:
+    """Traduce in place las etiquetas que llegaron como QID."""
+    sin_traducir = {etiqueta for etiqueta in etiquetas.values() if QID.match(etiqueta)}
+    if not sin_traducir:
+        return
+    resueltas = etiquetas_wikidata(sin_traducir)
+    for clave, etiqueta in list(etiquetas.items()):
+        if QID.match(etiqueta) and etiqueta in resueltas:
+            etiquetas[clave] = resueltas[etiqueta]
+
+
 def agregar_por_propiedad(
     conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
 ) -> tuple[list[dict], int, int, str]:
@@ -258,12 +269,7 @@ def agregar_por_propiedad(
             else:
                 etiquetas.setdefault(valor, valor.rsplit("/", 1)[-1])
 
-    sin_traducir = {etiqueta for etiqueta in etiquetas.values() if QID.match(etiqueta)}
-    if sin_traducir:
-        resueltas = etiquetas_wikidata(sin_traducir)
-        for clave, etiqueta in etiquetas.items():
-            if QID.match(etiqueta) and etiqueta in resueltas:
-                etiquetas[clave] = resueltas[etiqueta]
+    resolver_etiquetas(etiquetas)
 
     # Permitir nombres alternativos definidos en el manifest (por QID).
     for qid, texto in vista.get("etiquetas", {}).items():
@@ -294,6 +300,83 @@ def agregar_por_propiedad(
     return filas, len(items), categorias, nota
 
 
+def cruzar_tiempo(
+    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
+) -> dict:
+    """Cruza una propiedad categórica con el año de publicación.
+
+    Toma la fecha más antigua de cada trabajo, une los pares ítem-valor de
+    los dos endpoints y devuelve una serie por período y categoría.
+    """
+    cruce = vista["cruce"]
+    campo = cruce["campo"]
+    paso = int(cruce.get("paso", 10))
+
+    pares: set[tuple[str, str]] = set()
+    items: set[str] = set()
+    etiquetas: dict[str, str] = {}
+    anios: dict[str, int] = {}
+
+    for _, filas in conjuntos:
+        for fila in filas:
+            item, valor = fila.get("item"), fila.get(campo)
+            if not item or not valor:
+                continue
+            pares.add((item, valor))
+            items.add(item)
+            etiqueta = fila.get(f"{campo}Label", "")
+            if etiqueta and not QID.match(etiqueta):
+                etiquetas[valor] = etiqueta
+            else:
+                etiquetas.setdefault(valor, valor.rsplit("/", 1)[-1])
+            fecha = fila.get("fecha", "")
+            if len(fecha) >= 4 and fecha[:4].isdigit():
+                anios[item] = min(anios.get(item, 9999), int(fecha[:4]))
+
+    resolver_etiquetas(etiquetas)
+
+    conteo: collections.Counter[tuple[int, str]] = collections.Counter()
+    for item, valor in pares:
+        anio = anios.get(item)
+        if anio is None:
+            continue
+        conteo[(anio - anio % paso, valor)] += 1
+
+    decadas = sorted({decada for decada, _ in conteo})
+    if decadas:
+        decadas = list(range(decadas[0], decadas[-1] + 1, paso))
+
+    valores = {valor for _, valor in pares}
+    orden = sorted(
+        valores,
+        key=lambda valor: (
+            -sum(conteo[(decada, valor)] for decada in decadas),
+            etiquetas.get(valor, valor),
+        ),
+    )
+    series = [
+        {
+            "etiqueta": etiquetas.get(valor, valor),
+            "valores": [conteo[(decada, valor)] for decada in decadas],
+        }
+        for valor in orden
+    ]
+    total = sum(sum(serie["valores"]) for serie in series)
+
+    nota = ""
+    if len(pares) > total:
+        nota = "Algunos trabajos no tienen fecha válida y no se incluyen."
+
+    return {
+        "decadas": [str(decada) for decada in decadas],
+        "series": series,
+        "total": total,
+        "categorias": len(orden),
+        "items": len(items),
+        "nota": nota,
+    }
+
+
 def leer_consulta(archivo: str) -> str:
     ruta = CONSULTAS / archivo
     if not ruta.exists():
@@ -301,7 +384,8 @@ def leer_consulta(archivo: str) -> str:
     return ruta.read_text(encoding="utf-8")
 
 
-def actualizar(vista: dict, derivadas: list[dict]) -> dict:
+def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) -> dict:
+    totales = totales or {}
     consulta = leer_consulta(vista["archivo"])
     clave = vista.get("clave", "item")
     conjuntos = []
@@ -324,16 +408,37 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
 
     nota = ""
     categorias = 0
-    if vista.get("agregar"):
+    extra = {}
+    items_con_dato = 0
+    if vista.get("cruce"):
+        cruce = cruzar_tiempo(conjuntos, vista)
+        filas = []
+        total = cruce["total"]
+        categorias = cruce["categorias"]
+        items_con_dato = cruce["items"]
+        nota = cruce["nota"]
+        extra = {"decadas": cruce["decadas"], "series": cruce["series"]}
+    elif vista.get("agregar"):
         filas, total, categorias, nota = agregar_por_propiedad(conjuntos, vista)
+        items_con_dato = total
         if vista.get("nota"):
             nota = f"{vista['nota']} {nota}".strip()
     else:
         filas = fusionar(conjuntos, clave)
         total = len(filas)
+        items_con_dato = total
         if vista.get("ordenarPor"):
             campo = vista["ordenarPor"]
             filas.sort(key=lambda r: r.get(campo, ""), reverse=True)
+
+    base = vista.get("base")
+    if base and base in totales:
+        faltan = totales[base] - items_con_dato
+        if faltan > 0:
+            aviso = (
+                f"{faltan} trabajos no tienen este dato declarado y no se incluyen."
+            )
+            nota = f"{nota} {aviso}".strip()
 
     datos = {
         "meta": {
@@ -347,12 +452,16 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
             "nota": nota,
             "ancho": vista.get("ancho", ""),
             "orden": vista.get("orden", 100),
+            "ejeX": vista.get("ejeX", ""),
+            "ejeY": vista.get("ejeY", ""),
+            "modos": vista.get("modos", []),
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },
         "columnas": vista.get("columnas", []),
         "filas": filas,
     }
+    datos.update(extra)
 
     for derivada in derivadas:
         if derivada.get("de") != vista["id"]:
@@ -382,8 +491,6 @@ def actualizar(vista: dict, derivadas: list[dict]) -> dict:
                 "porDefecto": por_defecto,
                 "ancho": derivada.get("ancho", ""),
                 "orden": derivada.get("orden", 100),
-                "centro": derivada.get("centro", False),
-                "centroEtiqueta": derivada.get("centroEtiqueta", "trabajos"),
                 "consulta": datos["meta"]["consulta"],
                 "fuentes": datos["meta"]["fuentes"],
             },
@@ -432,9 +539,11 @@ def main() -> int:
         "generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "vistas": [],
     }
+    totales: dict[str, int] = {}
 
     for vista in vistas:
-        datos = actualizar(vista, derivadas)
+        datos = actualizar(vista, derivadas, totales)
+        totales[vista["id"]] = datos["meta"]["total"]
         escribir(vista["id"], datos)
         resumen["vistas"].append(
             {

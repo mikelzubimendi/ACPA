@@ -1,0 +1,13 @@
+# Cruce de idioma (P407) y fecha de publicación (P577) de las obras cuyo
+# tema principal (P921) es "arqueología de la costa patagónica argentina"
+# (Q115632712).
+#
+# El script toma la fecha más antigua de cada obra, une los pares
+# ítem-idioma de los dos endpoints y arma la serie por década.
+
+SELECT DISTINCT ?item ?idioma ?idiomaLabel ?fecha WHERE {
+  ?item wdt:P921 wd:Q115632712 .
+  ?item wdt:P407 ?idioma .
+  ?item wdt:P577 ?fecha .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}

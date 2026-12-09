@@ -112,29 +112,8 @@ const etiquetasDeValor = {
   },
 };
 
-const centroTotal = {
-  id: "centroTotal",
-  afterDraw(grafico) {
-    const opciones = grafico.options.plugins.centroTotal;
-    if (!opciones?.activo) return;
-    const { ctx, chartArea } = grafico;
-    const x = (chartArea.left + chartArea.right) / 2;
-    const y = (chartArea.top + chartArea.bottom) / 2;
-    const c = colores();
-    ctx.save();
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = c.texto;
-    ctx.font = "700 2.4rem ui-serif, Georgia, serif";
-    ctx.fillText(numero.format(opciones.valor), x, y - 8);
-    ctx.font = "600 0.82rem ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText(opciones.etiqueta, x, y + 26);
-    ctx.restore();
-  },
-};
-
 if (typeof Chart !== "undefined" && Chart.register) {
-  Chart.register(etiquetasDeValor, centroTotal);
+  Chart.register(etiquetasDeValor);
 }
 
 function paleta() {
@@ -169,15 +148,9 @@ function dibujarGrafico(grafico) {
         responsive: true,
         maintainAspectRatio: false,
         animation: { duration: 350 },
-        cutout: grafico.centro ? "72%" : "58%",
+        cutout: "58%",
         plugins: {
-          centroTotal: {
-            activo: grafico.centro,
-            valor: total,
-            etiqueta: grafico.centroEtiqueta,
-          },
           legend: {
-            display: !grafico.centro,
             position: "bottom",
             labels: {
               color: c.texto,
@@ -268,10 +241,185 @@ function dibujarGrafico(grafico) {
   });
 }
 
+/* ---------- barras apiladas (cruce de categorías en el tiempo) ---------- */
+
+function dibujarApiladas(grafico) {
+  const c = colores();
+  const coloresSerie = paleta();
+  const proporcional = grafico.modo === "proporcionales";
+  const totales = grafico.decadas.map((_, indice) =>
+    grafico.series.reduce((suma, serie) => suma + serie.valores[indice], 0),
+  );
+  const formatoPorcentaje = (valor) =>
+    `${valor.toFixed(1).replace(".", ",")}%`;
+
+  const conjuntos = grafico.series.map((serie, indice) => ({
+    label: serie.etiqueta,
+    data: serie.valores.map((valor, posicion) =>
+      proporcional
+        ? totales[posicion]
+          ? (valor / totales[posicion]) * 100
+          : 0
+        : valor,
+    ),
+    backgroundColor: coloresSerie[indice % coloresSerie.length],
+    stack: "serie",
+    maxBarThickness: 46,
+    borderRadius: 2,
+  }));
+
+  grafico.instancia = new Chart(grafico.canvas, {
+    type: "bar",
+    data: { labels: grafico.decadas, datasets: conjuntos },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 350 },
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            color: c.texto,
+            boxWidth: 10,
+            boxHeight: 10,
+            font: { size: 11 },
+            padding: 10,
+          },
+        },
+        tooltip: {
+          callbacks: {
+            label(contexto) {
+              const absoluto =
+                grafico.series[contexto.datasetIndex].valores[contexto.dataIndex];
+              if (proporcional) {
+                return ` ${contexto.dataset.label}: ${formatoPorcentaje(
+                  contexto.parsed.y,
+                )} (${numero.format(absoluto)})`;
+              }
+              return ` ${contexto.dataset.label}: ${numero.format(absoluto)}`;
+            },
+            footer(elementos) {
+              const total = totales[elementos[0].dataIndex];
+              return proporcional
+                ? `Total: ${formatoPorcentaje(100)} (${numero.format(total)})`
+                : `Total: ${numero.format(total)}`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          stacked: true,
+          grid: { display: false },
+          ticks: {
+            color: c.texto,
+            maxRotation: 0,
+            autoSkip: false,
+            font: { size: 11 },
+          },
+          title: {
+            display: Boolean(grafico.ejeX),
+            text: grafico.ejeX,
+            color: c.texto,
+            font: { size: 11, weight: "600" },
+          },
+        },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: proporcional ? 100 : undefined,
+          grid: { color: c.borde },
+          ticks: {
+            color: c.texto,
+            precision: 0,
+            callback: proporcional ? (valor) => `${valor}%` : undefined,
+          },
+          title: {
+            display: true,
+            text: proporcional ? "Porcentaje" : grafico.ejeY,
+            color: c.texto,
+            font: { size: 11, weight: "600" },
+          },
+        },
+      },
+    },
+  });
+}
+
+function renderApiladas(contenedor, datos, meta) {
+  const modos =
+    Array.isArray(meta.modos) && meta.modos.length
+      ? meta.modos
+      : ["totales", "proporcionales"];
+  const nombres = { totales: "Totales", proporcionales: "Proporcionales (%)" };
+
+  const barra = document.createElement("div");
+  barra.className = "opciones";
+  barra.setAttribute("role", "group");
+  barra.setAttribute("aria-label", "Ver valores");
+  for (const modo of modos) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "opcion";
+    boton.dataset.modo = modo;
+    boton.textContent = nombres[modo] || modo;
+    boton.setAttribute("aria-pressed", String(modo === "totales"));
+    barra.append(boton);
+  }
+  contenedor.append(barra);
+
+  const envoltura = document.createElement("div");
+  envoltura.className = "grafico grafico--alto";
+  const canvas = document.createElement("canvas");
+  envoltura.append(canvas);
+  contenedor.append(envoltura);
+
+  const grafico = {
+    canvas,
+    decadas: datos.decadas,
+    series: datos.series,
+    modo: "totales",
+    ejeX: meta.ejeX || "Década",
+    ejeY: meta.ejeY || "Trabajos",
+    tipo: "barras-apiladas",
+    instancia: null,
+  };
+  graficos.push(grafico);
+  dibujarApiladas(grafico);
+
+  barra.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("button");
+    if (!boton || boton.dataset.modo === grafico.modo) return;
+    grafico.modo = boton.dataset.modo;
+    for (const otro of barra.children) {
+      otro.setAttribute(
+        "aria-pressed",
+        String(otro.dataset.modo === grafico.modo),
+      );
+    }
+    if (grafico.instancia) grafico.instancia.destroy();
+    dibujarApiladas(grafico);
+  });
+
+  const tarjeta = contenedor.closest(".tarjeta");
+  tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
+    meta.total,
+  )} en total`;
+
+  if (meta.nota) {
+    const nota = document.createElement("p");
+    nota.className = "nota";
+    nota.textContent = meta.nota;
+    contenedor.append(nota);
+  }
+}
+
 function redibujarGraficos() {
   for (const grafico of graficos) {
     if (grafico.instancia) grafico.instancia.destroy();
-    dibujarGrafico(grafico);
+    if (grafico.tipo === "barras-apiladas") dibujarApiladas(grafico);
+    else dibujarGrafico(grafico);
   }
 }
 
@@ -490,8 +638,6 @@ function renderGrafico(contenedor, datos, meta) {
     tipo: meta.tipo,
     ejeX: series ? EJES_PERIODO[activa] || "" : meta.ejeX || "",
     ejeY: meta.ejeY || "",
-    centro: Boolean(meta.centro),
-    centroEtiqueta: meta.centroEtiqueta || "trabajos",
     instancia: null,
   };
   graficos.push(grafico);
@@ -548,6 +694,8 @@ async function renderVista(contenedor, meta) {
 
   if (datos.meta.tipo === "tabla") {
     renderTabla(cuerpo, datos, datos.meta);
+  } else if (datos.meta.tipo === "barras-apiladas") {
+    renderApiladas(cuerpo, datos, datos.meta);
   } else {
     renderGrafico(cuerpo, datos, datos.meta);
   }

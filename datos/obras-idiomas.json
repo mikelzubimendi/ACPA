@@ -4,12 +4,15 @@
     "titulo": "Trabajos según idioma",
     "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
     "tipo": "barras",
-    "generado": "2026-12-09T22:48:26+00:00",
+    "generado": "2026-12-09T22:58:02+00:00",
     "total": 728,
     "categorias": 5,
     "nota": "",
     "ancho": "mitad",
     "orden": 30,
+    "ejeX": "Idioma",
+    "ejeY": "Trabajos",
+    "modos": [],
     "consulta": "# Idioma de la obra o del nombre (P407) de las obras cuyo tema principal\n# (P921) es \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# El script une los pares ítem-idioma de los dos endpoints para no duplicar\n# y resuelve las etiquetas faltantes con la API de Wikidata.\n\nSELECT DISTINCT ?item ?idioma ?idiomaLabel WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P407 ?idioma .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {
