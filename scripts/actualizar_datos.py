@@ -30,8 +30,8 @@ DATOS = RAIZ / "datos"
 
 # Wikimedia pide un User-Agent descriptivo con datos de contacto.
 USER_AGENT = (
-    "ArqueologiaCostaPatagonica/0.1 "
-    "(https://github.com/mikelzubimendi/arqueologia-costa-patagonica)"
+    "ACPA/0.1 "
+    "(https://github.com/mikelzubimendi/ACPA)"
 )
 
 FORMATO = "application/sparql-results+json"
@@ -145,6 +145,10 @@ def derivar(vista: dict, filas: list[dict]) -> list[dict]:
     if por == "lista":
         ordenadas = sorted(conteo.items(), key=lambda par: (-par[1], par[0]))
     else:
+        if por == "decada" and conteo:
+            # Completar las décadas sin trabajos para que el eje sea continuo.
+            for decada in range(min(int(k) for k in conteo), max(int(k) for k in conteo) + 1, 10):
+                conteo.setdefault(str(decada), 0)
         ordenadas = sorted(conteo.items(), key=lambda par: int(par[0]))
 
     return {

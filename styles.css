@@ -205,6 +205,10 @@ h1 {
   height: 320px;
 }
 
+.grafico--alto {
+  height: 380px;
+}
+
 .grafico--bajo {
   height: 260px;
 }

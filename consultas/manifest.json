@@ -33,11 +33,11 @@
       "de": "obras",
       "por": "decada",
       "campo": "fecha",
-      "titulo": "Obras por década",
-      "descripcion": "Cantidad de obras según el año de publicación (P577), agrupadas por década.",
+      "titulo": "Cantidad de trabajos por década",
+      "descripcion": "Trabajos agrupados por década de publicación (P577).",
       "tipo": "barras",
       "ejeX": "Década",
-      "ejeY": "Obras"
+      "ejeY": "Trabajos"
     },
     {
       "id": "obras-por-fuente",

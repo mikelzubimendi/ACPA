@@ -1,13 +1,13 @@
 {
   "meta": {
     "id": "obras-por-decada",
-    "titulo": "Obras por década",
-    "descripcion": "Cantidad de obras según el año de publicación (P577), agrupadas por década.",
+    "titulo": "Cantidad de trabajos por década",
+    "descripcion": "Trabajos agrupados por década de publicación (P577).",
     "tipo": "barras",
-    "generado": "2026-12-09T22:01:49+00:00",
+    "generado": "2026-12-09T22:13:15+00:00",
     "total": 728,
     "ejeX": "Década",
-    "ejeY": "Obras",
+    "ejeY": "Trabajos",
     "origen": "obras",
     "omitidos": 0
   },

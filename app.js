@@ -91,8 +91,32 @@ function colores() {
   };
 }
 
+/* Escribe la cantidad arriba de cada barra. */
+const etiquetasDeValor = {
+  id: "etiquetasDeValor",
+  afterDatasetsDraw(grafico) {
+    const { ctx } = grafico;
+    const conjunto = grafico.getDatasetMeta(0);
+    ctx.save();
+    ctx.fillStyle = colores().texto;
+    ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    conjunto.data.forEach((barra, indice) => {
+      const valor = grafico.data.datasets[0].data[indice];
+      if (!valor) return;
+      ctx.fillText(numero.format(valor), barra.x, barra.y - 4);
+    });
+    ctx.restore();
+  },
+};
+
+if (typeof Chart !== "undefined" && Chart.register) {
+  Chart.register(etiquetasDeValor);
+}
+
 function dibujarGrafico(grafico) {
-  const { canvas, filas, tipo } = grafico;
+  const { canvas, filas, tipo, ejeX, ejeY } = grafico;
   const c = colores();
   const etiquetas = filas.map((fila) => String(fila.etiqueta));
   const valores = filas.map((fila) => Number(fila.valor));
@@ -132,6 +156,7 @@ function dibujarGrafico(grafico) {
     return;
   }
 
+  const maximo = Math.max(...valores, 0);
   grafico.instancia = new Chart(canvas, {
     type: "bar",
     data: {
@@ -142,21 +167,40 @@ function dibujarGrafico(grafico) {
           backgroundColor: c.principal,
           hoverBackgroundColor: c.secundario,
           borderRadius: 4,
-          maxBarThickness: 46,
+          maxBarThickness: 52,
         },
       ],
     },
     options: {
       ...base,
+      layout: { padding: { top: 22 } },
       scales: {
         x: {
           grid: { display: false },
-          ticks: { color: c.texto, maxRotation: 0, autoSkipPadding: 12 },
+          ticks: {
+            color: c.texto,
+            maxRotation: 0,
+            autoSkip: false,
+            font: { size: 11 },
+          },
+          title: {
+            display: Boolean(ejeX),
+            text: ejeX,
+            color: c.texto,
+            font: { size: 11, weight: "600" },
+          },
         },
         y: {
           beginAtZero: true,
+          suggestedMax: maximo ? maximo * 1.1 : 1,
           grid: { color: c.borde },
           ticks: { color: c.texto, precision: 0 },
+          title: {
+            display: Boolean(ejeY),
+            text: ejeY,
+            color: c.texto,
+            font: { size: 11, weight: "600" },
+          },
         },
       },
     },
@@ -338,7 +382,7 @@ function renderTabla(contenedor, datos, meta) {
 function renderGrafico(contenedor, datos, meta) {
   const envoltura = document.createElement("div");
   envoltura.className =
-    "grafico" + (datos.filas.length > 14 ? " grafico--bajo" : "");
+    "grafico" + (meta.tipo === "barras" ? " grafico--alto" : "");
   const canvas = document.createElement("canvas");
   envoltura.append(canvas);
   contenedor.append(envoltura);
@@ -347,6 +391,8 @@ function renderGrafico(contenedor, datos, meta) {
     canvas,
     filas: datos.filas,
     tipo: meta.tipo,
+    ejeX: meta.ejeX || "",
+    ejeY: meta.ejeY || "",
     instancia: null,
   };
   graficos.push(grafico);
@@ -374,7 +420,7 @@ async function renderVista(contenedor, meta) {
   const datos = await cargarJSON(`datos/${meta.id}.json`);
   const tarjeta = crearTarjeta(
     { ...datos.meta, titulo: meta.titulo, descripcion: meta.descripcion },
-    datos.meta.tipo !== "tabla",
+    datos.meta.tipo === "torta",
   );
   contenedor.append(tarjeta);
   const cuerpo = tarjeta.querySelector(".tarjeta__cuerpo");

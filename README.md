@@ -1,5 +1,7 @@
 # Arqueología de la costa patagónica argentina
 
+**ACPA** · <https://mikelzubimendi.github.io/ACPA/>
+
 Tablero de datos abiertos que reúne las **obras y publicaciones de Wikidata** cuyo
 **tema principal** ([P921](https://www.wikidata.org/wiki/Property:P921)) es
 [**arqueología de la costa patagónica argentina** (Q115632712)](https://www.wikidata.org/wiki/Q115632712).
@@ -119,7 +121,7 @@ Para publicar por primera vez:
 git init
 git add .
 git commit -m "Tablero base: obras de Wikidata sobre arqueología de la costa patagónica"
-gh repo create arqueologia-costa-patagonica --public --source=. --push
+gh repo create ACPA --public --source=. --push
 ```
 
 Después, en **Settings → Pages**, elegir **GitHub Actions** como fuente.
