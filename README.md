@@ -143,8 +143,22 @@ lustro/década y valores totales o proporcionales.
 ## Publicación
 
 El flujo `.github/workflows/deploy.yml` publica el sitio en GitHub Pages en cada push a
-`main`. El flujo `.github/workflows/actualizar-datos.yml` puede refrescar el snapshot
-manualmente o una vez por mes y hacer commit de los cambios.
+`main`. El flujo `.github/workflows/actualizar-datos.yml` refresca el snapshot una vez por
+mes (el día 1 a las 06:00 UTC), lo commitea y lanza el deploy. También se puede ejecutar a
+mano desde **Actions → «Actualizar datos de Wikidata» → Run workflow**.
+
+## Cuándo se actualizan los datos
+
+El sitio no consulta WDQS en vivo: cada vista se calcula desde el snapshot versionado en
+`datos/`. Los datos se refrescan:
+
+- **automáticamente** el día 1 de cada mes a las 06:00 UTC (03:00 en Argentina);
+- **a mano** desde Actions → «Actualizar datos de Wikidata» → Run workflow;
+- **localmente** con `python3 scripts/actualizar_datos.py`, y luego commit y push.
+
+Las ediciones en Wikidata suelen aparecer en WDQS a los pocos minutos; el endpoint
+scholarly puede demorar más. Después de publicar, GitHub Pages y el navegador pueden
+seguir mostrando el snapshot anterior por unos minutos: conviene recargar sin caché.
 
 Para publicar por primera vez:
 

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: actualizar-datos
@@ -30,9 +31,11 @@ jobs:
         run: python3 scripts/actualizar_datos.py
 
       - name: Confirmar cambios si los hay
+        id: cambios
         run: |
           if git diff --quiet -- datos/; then
             echo "Sin cambios en los datos."
+            echo "hubo=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -40,3 +43,12 @@ jobs:
           git add datos/
           git commit -m "Actualizar datos de Wikidata ($(date -u +%Y-%m-%d))"
           git push
+          echo "hubo=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar el sitio
+        if: steps.cambios.outputs.hubo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Un push hecho con GITHUB_TOKEN no dispara el deploy, así que se
+        # lanza explícitamente después de confirmar los datos.
+        run: gh workflow run deploy.yml --ref main
