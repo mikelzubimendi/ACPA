@@ -28,7 +28,7 @@ jobs:
       - name: Preparar el sitio
         run: |
           mkdir -p _site
-          cp -R index.html styles.css app.js datos _site/
+          cp -R index.html styles.css app.js datos img _site/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
