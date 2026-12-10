@@ -4,8 +4,8 @@
     "titulo": "Obras por endpoint",
     "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
     "tipo": "torta",
-    "generado": "2026-12-10T11:24:23+00:00",
-    "total": 729,
+    "generado": "2026-12-10T13:42:53+00:00",
+    "total": 731,
     "ejeX": "Endpoint",
     "ejeY": "Obras",
     "origen": "obras",
@@ -19,7 +19,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 98
+        "filas": 100
       },
       {
         "nombre": "WDQS scholarly",
@@ -35,7 +35,7 @@
     },
     {
       "etiqueta": "WDQS principal",
-      "valor": 97
+      "valor": 99
     }
   ]
 }

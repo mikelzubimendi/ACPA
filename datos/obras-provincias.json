@@ -4,10 +4,10 @@
     "titulo": "Trabajos según provincia",
     "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
     "tipo": "torta",
-    "generado": "2026-12-10T11:24:25+00:00",
-    "total": 714,
+    "generado": "2026-12-10T13:42:55+00:00",
+    "total": 728,
     "categorias": 4,
-    "nota": "Un trabajo puede mencionar más de una provincia. 714 trabajos suman 805 clasificaciones: algunos tienen más de un valor. 15 trabajos no tienen este dato declarado y no se incluyen.",
+    "nota": "Un trabajo puede mencionar más de una provincia. 728 trabajos suman 828 clasificaciones: algunos tienen más de un valor. 3 trabajos no tienen este dato declarado y no se incluyen.",
     "ancho": "completo",
     "orden": 15,
     "ejeX": "",
@@ -25,12 +25,12 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 116
+        "filas": 117
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 689
+        "filas": 711
       }
     ]
   },
@@ -38,15 +38,15 @@
   "filas": [
     {
       "etiqueta": "Provincia de Santa Cruz",
-      "valor": 419
+      "valor": 426
     },
     {
       "etiqueta": "Provincia de Río Negro",
-      "valor": 192
+      "valor": 197
     },
     {
       "etiqueta": "Provincia de Chubut",
-      "valor": 153
+      "valor": 164
     },
     {
       "etiqueta": "Provincia de Buenos Aires",

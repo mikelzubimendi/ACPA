@@ -4,8 +4,8 @@
     "titulo": "Trabajos según idioma",
     "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
     "tipo": "barras",
-    "generado": "2026-12-10T11:24:31+00:00",
-    "total": 729,
+    "generado": "2026-12-10T13:43:01+00:00",
+    "total": 731,
     "categorias": 5,
     "nota": "",
     "ancho": "mitad",
@@ -25,7 +25,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 97
+        "filas": 99
       },
       {
         "nombre": "WDQS scholarly",
@@ -42,7 +42,7 @@
     },
     {
       "etiqueta": "inglés",
-      "valor": 99
+      "valor": 101
     },
     {
       "etiqueta": "italiano",
