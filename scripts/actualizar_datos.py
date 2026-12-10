@@ -300,6 +300,110 @@ def agregar_por_propiedad(
     return filas, len(items), categorias, nota
 
 
+def generos_wikidata(ids: set[str]) -> dict[str, str]:
+    """Devuelve el QID de género (P21) de cada entidad, si lo tiene.
+
+    El endpoint scholarly no devuelve P21, así que los géneros se resuelven
+    contra la API de Wikidata para todas las autorías.
+    """
+    generos: dict[str, str] = {}
+    pendientes = sorted(ids)
+    for inicio in range(0, len(pendientes), 50):
+        parametros = urllib.parse.urlencode(
+            {
+                "action": "wbgetentities",
+                "ids": "|".join(pendientes[inicio : inicio + 50]),
+                "props": "claims",
+                "format": "json",
+            }
+        )
+        datos = pedir_json(f"{API_WIKIDATA}?{parametros}")
+        for qid, entidad in datos.get("entities", {}).items():
+            for declaracion in entidad.get("claims", {}).get("P21", []):
+                valor = declaracion.get("mainsnak", {}).get("datavalue", {}).get(
+                    "value"
+                )
+                if isinstance(valor, dict) and valor.get("id"):
+                    generos[qid] = valor["id"]
+                    break
+    return generos
+
+
+def agregar_genero(
+    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
+) -> tuple[dict[str, list[dict]], int, int, str]:
+    """Cuenta autorías por género (P21) y las del primer autor (P1545 = 1)."""
+    pares: set[tuple[str, str]] = set()
+    primeros: set[tuple[str, str]] = set()
+    items: set[str] = set()
+    primero = str(vista.get("ordenPrimero", "1"))
+
+    for _, filas in conjuntos:
+        for fila in filas:
+            item, autor = fila.get("item"), fila.get("autor")
+            if not item or not autor:
+                continue
+            autor = autor.rsplit("/", 1)[-1]
+            pares.add((item, autor))
+            items.add(item)
+            if (fila.get("orden") or "").strip() == primero:
+                primeros.add((item, autor))
+
+    generos = generos_wikidata({autor for _, autor in pares})
+    etiquetas = etiquetas_wikidata(set(generos.values()))
+
+    conteo_total = collections.Counter(
+        generos[autor] for _, autor in pares if autor in generos
+    )
+    conteo_primer = collections.Counter(
+        generos[autor] for _, autor in primeros if autor in generos
+    )
+
+    def armar(conteo: collections.Counter[str]) -> list[dict]:
+        ordenados = sorted(
+            (qid for qid in conteo if conteo[qid]),
+            key=lambda qid: (-conteo[qid], etiquetas.get(qid, qid)),
+        )
+        return [
+            {"etiqueta": etiquetas.get(qid, qid), "valor": conteo[qid]}
+            for qid in ordenados
+        ]
+
+    series = {"total": armar(conteo_total), "primer": armar(conteo_primer)}
+    items_con_genero = {item for item, autor in pares if autor in generos}
+    sin_genero = sum(1 for _, autor in pares if autor not in generos)
+    con_primer = {item for item, _ in primeros}
+    primeros_sin_genero = len(
+        {item for item, autor in primeros if autor not in generos}
+    )
+
+    notas = []
+    if vista.get("nota"):
+        notas.append(vista["nota"])
+    if sin_genero:
+        notas.append(
+            f"{sin_genero} autorías no tienen género declarado y no se incluyen."
+        )
+    if len(items) > len(con_primer):
+        notas.append(
+            f"{len(items) - len(con_primer)} trabajos no tienen primer autor "
+            "identificado (P1545 = 1)."
+        )
+    if primeros_sin_genero == 1:
+        notas.append("1 primer autor no tiene género declarado.")
+    elif primeros_sin_genero:
+        notas.append(
+            f"{primeros_sin_genero} primeros autores no tienen género declarado."
+        )
+
+    return (
+        series,
+        len(items_con_genero),
+        len(etiquetas),
+        " ".join(notas),
+    )
+
+
 def cruzar_tiempo(
     conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
 ) -> dict:
@@ -429,6 +533,11 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
         if vista.get("nota"):
             nota = f"{vista['nota']} {nota}".strip()
         extra = {"periodos": cruce["periodos"]}
+    elif vista.get("genero"):
+        series, total, categorias, nota = agregar_genero(conjuntos, vista)
+        filas = []
+        items_con_dato = total
+        extra = {"series": series}
     elif vista.get("agregar"):
         filas, total, categorias, nota = agregar_por_propiedad(conjuntos, vista)
         items_con_dato = total
@@ -468,6 +577,9 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
             "modos": vista.get("modos", []),
             "periodos": vista.get("periodos", []),
             "porDefecto": vista.get("porDefecto", ""),
+            "series": vista.get("series", []),
+            "etiquetasSeries": vista.get("etiquetasSeries", {}),
+            "unidades": vista.get("unidades", {}),
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },

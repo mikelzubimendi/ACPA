@@ -74,6 +74,31 @@
       ]
     },
     {
+      "id": "obras-genero",
+      "orden": 90,
+      "titulo": "Género de los autores",
+      "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
+      "tipo": "torta",
+      "clave": "item",
+      "genero": true,
+      "series": ["total", "primer"],
+      "porDefecto": "total",
+      "etiquetasSeries": { "total": "Todos los autores", "primer": "Primer autor" },
+      "unidades": { "total": "autorías", "primer": "obras" },
+      "nota": "Una misma persona puede aparecer en varias autorías.",
+      "archivo": "genero.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
+      ]
+    },
+    {
       "id": "obras-idiomas-tiempo",
       "orden": 35,
       "titulo": "Idioma de los trabajos en el tiempo",

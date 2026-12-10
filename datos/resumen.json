@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-09T23:08:31+00:00",
+  "generado": "2026-12-09T23:23:03+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -29,6 +29,15 @@
       "total": 728,
       "categorias": 5,
       "orden": 30
+    },
+    {
+      "id": "obras-genero",
+      "titulo": "Género de los autores",
+      "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
+      "tipo": "torta",
+      "total": 724,
+      "categorias": 2,
+      "orden": 90
     },
     {
       "id": "obras-idiomas-tiempo",

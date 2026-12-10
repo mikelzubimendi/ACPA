@@ -668,13 +668,16 @@ function renderGrafico(contenedor, datos, meta) {
     barraOpciones = document.createElement("div");
     barraOpciones.className = "opciones";
     barraOpciones.setAttribute("role", "group");
-    barraOpciones.setAttribute("aria-label", "Agrupar por período");
+    barraOpciones.setAttribute("aria-label", "Elegir conjunto de datos");
     for (const clave of claves) {
       const boton = document.createElement("button");
       boton.type = "button";
       boton.className = "opcion";
       boton.dataset.clave = clave;
-      boton.textContent = ETIQUETAS_PERIODO[clave] || clave;
+      boton.textContent =
+        (meta.etiquetasSeries || {})[clave] ||
+        ETIQUETAS_PERIODO[clave] ||
+        clave;
       boton.setAttribute("aria-pressed", String(clave === activa));
       barraOpciones.append(boton);
     }
@@ -693,12 +696,25 @@ function renderGrafico(contenedor, datos, meta) {
     clave: activa,
     filas: series ? series[activa] : datos.filas,
     tipo: meta.tipo,
-    ejeX: series ? EJES_PERIODO[activa] || "" : meta.ejeX || "",
+    ejeX: series ? EJES_PERIODO[activa] || meta.ejeX || "" : meta.ejeX || "",
     ejeY: meta.ejeY || "",
     instancia: null,
   };
   graficos.push(grafico);
   dibujarGrafico(grafico);
+
+  const tarjeta = contenedor.closest(".tarjeta");
+  const actualizarConteo = () => {
+    const suma = grafico.filas.reduce(
+      (total, fila) => total + Number(fila.valor || 0),
+      0,
+    );
+    const unidad = (meta.unidades || {})[grafico.clave] || "en total";
+    tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
+      suma,
+    )} ${unidad}`;
+  };
+  actualizarConteo();
 
   if (barraOpciones) {
     barraOpciones.addEventListener("click", (evento) => {
@@ -707,19 +723,15 @@ function renderGrafico(contenedor, datos, meta) {
       const clave = boton.dataset.clave;
       grafico.clave = clave;
       grafico.filas = series[clave];
-      grafico.ejeX = EJES_PERIODO[clave] || "";
+      grafico.ejeX = EJES_PERIODO[clave] || meta.ejeX || "";
       for (const otro of barraOpciones.children) {
         otro.setAttribute("aria-pressed", String(otro.dataset.clave === clave));
       }
       if (grafico.instancia) grafico.instancia.destroy();
       dibujarGrafico(grafico);
+      actualizarConteo();
     });
   }
-
-  const tarjeta = contenedor.closest(".tarjeta");
-  tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
-    meta.total,
-  )} en total`;
 
   const notas = [];
   if (meta.nota) notas.push(meta.nota);
