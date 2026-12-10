@@ -29,7 +29,7 @@
     },
     {
       "id": "obras-provincias",
-      "orden": 15,
+      "orden": 50,
       "titulo": "Trabajos según provincia",
       "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
       "tipo": "torta",
@@ -37,7 +37,7 @@
       "agregar": "tema",
       "incluir": ["Q44754", "Q44802", "Q45007", "Q44821"],
       "base": "obras",
-      "ancho": "completo",
+      "ancho": "mitad",
       "unidad": "menciones",
       "nota": "Un trabajo puede mencionar más de una provincia.",
       "archivo": "provincias.rq",
@@ -54,7 +54,7 @@
     },
     {
       "id": "obras-provincias-tiempo",
-      "orden": 16,
+      "orden": 60,
       "titulo": "Provincias en el tiempo",
       "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
       "tipo": "barras-apiladas",
@@ -128,7 +128,7 @@
     },
     {
       "id": "obras-genero",
-      "orden": 90,
+      "orden": 70,
       "titulo": "Género de los autores",
       "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
       "tipo": "torta",
@@ -153,7 +153,7 @@
     },
     {
       "id": "obras-idiomas-tiempo",
-      "orden": 35,
+      "orden": 40,
       "titulo": "Idioma de los trabajos en el tiempo",
       "descripcion": "Trabajos por período e idioma (P577 y P407). Se puede agrupar por lustro o década, y ver el total de trabajos o la proporción de cada idioma.",
       "tipo": "barras-apiladas",
@@ -178,7 +178,7 @@
     },
     {
       "id": "obras-genero-tiempo",
-      "orden": 36,
+      "orden": 80,
       "titulo": "Género de los autores en el tiempo",
       "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
       "tipo": "barras-apiladas",
@@ -221,7 +221,7 @@
     },
     {
       "id": "obras-por-fuente",
-      "orden": 95,
+      "orden": 90,
       "de": "obras",
       "por": "lista",
       "campo": "fuentes",

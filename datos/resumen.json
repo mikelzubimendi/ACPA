@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-10T13:42:51+00:00",
+  "generado": "2026-12-10T15:01:33+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -19,7 +19,7 @@
       "tipo": "torta",
       "total": 728,
       "categorias": 4,
-      "orden": 15
+      "orden": 50
     },
     {
       "id": "obras-provincias-tiempo",
@@ -28,7 +28,7 @@
       "tipo": "barras-apiladas",
       "total": 828,
       "categorias": 4,
-      "orden": 16
+      "orden": 60
     },
     {
       "id": "obras-tipos",
@@ -55,7 +55,7 @@
       "tipo": "torta",
       "total": 727,
       "categorias": 2,
-      "orden": 90
+      "orden": 70
     },
     {
       "id": "obras-idiomas-tiempo",
@@ -64,7 +64,7 @@
       "tipo": "barras-apiladas",
       "total": 731,
       "categorias": 5,
-      "orden": 35
+      "orden": 40
     },
     {
       "id": "obras-genero-tiempo",
@@ -73,7 +73,7 @@
       "tipo": "barras-apiladas",
       "total": 1676,
       "categorias": 2,
-      "orden": 36
+      "orden": 80
     },
     {
       "id": "obras-por-tiempo",
@@ -89,7 +89,7 @@
       "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
       "tipo": "torta",
       "total": 731,
-      "orden": 95
+      "orden": 90
     }
   ]
 }

@@ -4,7 +4,7 @@
     "titulo": "Obras por endpoint",
     "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
     "tipo": "torta",
-    "generado": "2026-12-10T13:42:53+00:00",
+    "generado": "2026-12-10T15:01:36+00:00",
     "total": 731,
     "ejeX": "Endpoint",
     "ejeY": "Obras",
@@ -13,7 +13,7 @@
     "series": [],
     "porDefecto": "",
     "ancho": "",
-    "orden": 95,
+    "orden": 90,
     "consulta": "# Obras cuyo tema principal (P921) es\n# \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# La misma consulta se ejecuta en los dos endpoints de WDQS\n# (principal y scholarly) y los resultados se unen por ?item.\n\nSELECT DISTINCT ?item ?itemLabel ?itemDescription ?fecha ?doi WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  OPTIONAL { ?item wdt:P577 ?fecha . }\n  OPTIONAL { ?item wdt:P356 ?doi . }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {

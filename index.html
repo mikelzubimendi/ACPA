@@ -12,6 +12,31 @@
   </head>
   <body>
     <header class="cabecera">
+      <figure class="portada">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="
+              img/portada-costa-norte-santa-cruz-1000.webp 1000w,
+              img/portada-costa-norte-santa-cruz-2000.webp 2000w
+            "
+            sizes="100vw"
+          />
+          <img
+            src="img/portada-costa-norte-santa-cruz-2000.jpg"
+            srcset="
+              img/portada-costa-norte-santa-cruz-1000.jpg 1000w,
+              img/portada-costa-norte-santa-cruz-2000.jpg 2000w
+            "
+            sizes="100vw"
+            alt="Vista de la costa norte de Santa Cruz, Patagonia argentina"
+            width="2000"
+            height="665"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </figure>
       <div class="contenedor cabecera__contenido">
         <div>
           <p class="etiqueta">Wikidata · SPARQL · WDQS</p>

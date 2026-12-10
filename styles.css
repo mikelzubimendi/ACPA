@@ -74,7 +74,20 @@ a:hover {
 .cabecera {
   border-bottom: 1px solid var(--borde);
   background: linear-gradient(180deg, var(--panel), transparent);
-  padding: 2.75rem 0 2rem;
+  padding: 0 0 2rem;
+}
+
+.portada {
+  margin: 0 0 2rem;
+}
+
+.portada img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 26vw, 360px);
+  object-fit: cover;
+  object-position: center 55%;
+  border-bottom: 1px solid var(--borde);
 }
 
 .cabecera__contenido {

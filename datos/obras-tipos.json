@@ -4,7 +4,7 @@
     "titulo": "Trabajos según tipo de publicación",
     "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
     "tipo": "torta",
-    "generado": "2026-12-10T13:42:59+00:00",
+    "generado": "2026-12-10T15:01:41+00:00",
     "total": 731,
     "categorias": 8,
     "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión».",

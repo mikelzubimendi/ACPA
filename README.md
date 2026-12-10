@@ -16,9 +16,9 @@ La misma consulta se ejecuta en los dos servicios de consulta de Wikidata:
 
 | Endpoint | Obras únicas |
 | --- | ---: |
-| [`query-next.wikidata.org`](https://query-next.wikidata.org/) (principal) | 96 |
+| [`query-next.wikidata.org`](https://query-next.wikidata.org/) (principal) | 99 |
 | [`query-scholarly-next.wikidata.org`](https://query-scholarly-next.wikidata.org/) (scholarly) | 632 |
-| **Unión por ítem (QID)** | **728** |
+| **Unión por ítem (QID)** | **731** |
 
 En la consulta de base los conjuntos resultaron **disjuntos**: ninguna obra aparece en
 los dos endpoints. Por eso el script une los resultados por `?item` en lugar de elegir uno.
@@ -36,6 +36,7 @@ consultas/
   idiomas-tiempo.rq    # cruce de idioma (P407) y fecha (P577)
   provincias.rq        # provincias (P921) mencionadas por los trabajos
   provincias-tiempo.rq # provincias (P921) por fecha (P577)
+img/                   # portada y versiones optimizadas (WebP/JPG)
 scripts/
   actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
 datos/                 # snapshot de resultados (se versiona)
