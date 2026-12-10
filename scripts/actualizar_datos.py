@@ -404,6 +404,95 @@ def agregar_genero(
     )
 
 
+def cruzar_genero_tiempo(
+    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
+) -> dict:
+    """Cruza el género de los autores con el año de publicación.
+
+    Cuenta autorías (no personas únicas) y arma una serie por período y
+    género. El género se resuelve vía API porque el endpoint scholarly no
+    devuelve P21.
+    """
+    cruce = vista.get("cruceGenero", {})
+    periodos = cruce.get("periodos") or {"decada": 10}
+
+    pares: set[tuple[str, str]] = set()
+    anios: dict[str, int] = {}
+
+    for _, filas in conjuntos:
+        for fila in filas:
+            item, autor = fila.get("item"), fila.get("autor")
+            if not item or not autor:
+                continue
+            pares.add((item, autor.rsplit("/", 1)[-1]))
+            valor = anio(fila, "fecha")
+            if valor is not None:
+                anios[item] = min(anios.get(item, 9999), valor)
+
+    generos = generos_wikidata({autor for _, autor in pares})
+    etiquetas = etiquetas_wikidata(set(generos.values()))
+    conteo_total = collections.Counter(
+        generos[autor]
+        for item, autor in pares
+        if autor in generos and item in anios
+    )
+    orden = sorted(
+        conteo_total,
+        key=lambda qid: (-conteo_total[qid], etiquetas.get(qid, qid)),
+    )
+
+    salida: dict[str, dict] = {}
+    total = 0
+    for clave, paso in periodos.items():
+        paso = int(paso)
+        conteo: collections.Counter[tuple[int, str]] = collections.Counter()
+        for item, autor in pares:
+            genero, valor = generos.get(autor), anios.get(item)
+            if genero is None or valor is None:
+                continue
+            conteo[(valor - valor % paso, genero)] += 1
+
+        cortes = sorted({corte for corte, _ in conteo})
+        if cortes:
+            cortes = list(range(cortes[0], cortes[-1] + 1, paso))
+
+        series = [
+            {
+                "etiqueta": etiquetas.get(qid, qid),
+                "valores": [conteo[(corte, qid)] for corte in cortes],
+            }
+            for qid in orden
+        ]
+        if clave == next(iter(periodos)):
+            total = sum(sum(serie["valores"]) for serie in series)
+        salida[clave] = {
+            "etiquetas": [str(corte) for corte in cortes],
+            "series": series,
+        }
+
+    sin_genero = sum(1 for _, autor in pares if autor not in generos)
+    sin_fecha = len({item for item, _ in pares if item not in anios})
+    notas = []
+    if vista.get("nota"):
+        notas.append(vista["nota"])
+    if sin_genero:
+        notas.append(
+            f"{sin_genero} autorías no tienen género declarado y no se incluyen."
+        )
+    if sin_fecha:
+        notas.append(
+            f"{sin_fecha} trabajos no tienen fecha válida y no se incluyen."
+        )
+
+    return {
+        "periodos": salida,
+        "total": total,
+        "categorias": len(orden),
+        "items": len({item for item, _ in pares}),
+        "nota": " ".join(notas),
+    }
+
+
 def cruzar_tiempo(
     conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
 ) -> dict:
@@ -533,6 +622,14 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
         if vista.get("nota"):
             nota = f"{vista['nota']} {nota}".strip()
         extra = {"periodos": cruce["periodos"]}
+    elif vista.get("cruceGenero"):
+        cruce = cruzar_genero_tiempo(conjuntos, vista)
+        filas = []
+        total = cruce["total"]
+        categorias = cruce["categorias"]
+        items_con_dato = cruce["items"]
+        nota = cruce["nota"]
+        extra = {"periodos": cruce["periodos"]}
     elif vista.get("genero"):
         series, total, categorias, nota = agregar_genero(conjuntos, vista)
         filas = []
@@ -580,6 +677,7 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
             "series": vista.get("series", []),
             "etiquetasSeries": vista.get("etiquetasSeries", {}),
             "unidades": vista.get("unidades", {}),
+            "unidad": vista.get("unidad", ""),
             "consulta": consulta,
             "fuentes": fuentes_meta,
         },

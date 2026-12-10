@@ -1,0 +1,14 @@
+# Autorías y fecha de publicación de las obras cuyo tema principal (P921) es
+# "arqueología de la costa patagónica argentina" (Q115632712).
+#
+# Devuelve cada autoría con el orden dentro de la serie (P1545) y la fecha
+# (P577). El género (P21) se resuelve en el script contra la API de Wikidata,
+# porque el endpoint scholarly no lo devuelve.
+
+SELECT DISTINCT ?item ?autor ?orden ?fecha WHERE {
+  ?item wdt:P921 wd:Q115632712 ;
+        p:P50 ?declaracion .
+  ?declaracion ps:P50 ?autor .
+  OPTIONAL { ?declaracion pq:P1545 ?orden . }
+  OPTIONAL { ?item wdt:P577 ?fecha . }
+}

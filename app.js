@@ -462,7 +462,7 @@ function renderApiladas(contenedor, datos, meta) {
   const tarjeta = contenedor.closest(".tarjeta");
   tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
     meta.total,
-  )} en total`;
+  )} ${meta.unidad || "en total"}`;
 
   if (meta.nota) {
     const nota = document.createElement("p");

@@ -4,7 +4,7 @@
     "titulo": "Obras sobre arqueología de la costa patagónica argentina",
     "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
     "tipo": "tabla",
-    "generado": "2026-12-09T23:23:05+00:00",
+    "generado": "2026-12-10T02:02:57+00:00",
     "total": 728,
     "categorias": 0,
     "nota": "",
@@ -18,6 +18,7 @@
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
+    "unidad": "",
     "consulta": "# Obras cuyo tema principal (P921) es\n# \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# La misma consulta se ejecuta en los dos endpoints de WDQS\n# (principal y scholarly) y los resultados se unen por ?item.\n\nSELECT DISTINCT ?item ?itemLabel ?itemDescription ?fecha ?doi WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  OPTIONAL { ?item wdt:P577 ?fecha . }\n  OPTIONAL { ?item wdt:P356 ?doi . }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {

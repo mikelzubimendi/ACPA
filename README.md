@@ -32,6 +32,7 @@ consultas/
   tipos.rq             # tipo de publicación (P31) de cada trabajo
   idiomas.rq           # idioma de la obra o del nombre (P407)
   genero.rq            # autorías y primer autor (P50, P1545) por género (P21)
+  genero-tiempo.rq     # autorías por género (P21) y fecha (P577)
   idiomas-tiempo.rq    # cruce de idioma (P407) y fecha (P577)
 scripts/
   actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
@@ -41,6 +42,7 @@ datos/                 # snapshot de resultados (se versiona)
   obras-idiomas.json
   obras-idiomas-tiempo.json
   obras-genero.json
+  obras-genero-tiempo.json
   obras-por-tiempo.json
   obras-por-fuente.json
   resumen.json
@@ -123,6 +125,11 @@ Para contar autorías por género se agrega `"genero": true` a la vista; la cons
 devolver `?item`, `?autor` y `?orden` (calificador P1545). El script resuelve el género
 (P21) de cada autor contra la API de Wikidata, porque el endpoint scholarly no lo
 devuelve, y genera dos series: todas las autorías y solo el primer autor (`P1545 = 1`).
+
+Para cruzar el género de los autores con el tiempo se usa `"cruceGenero": { "periodos":
+{ "decada": 10, "lustro": 5 } }`; la consulta debe devolver `?item`, `?autor`, `?orden`
+y `?fecha`. El script resuelve los géneros y arma la serie apilada por período, que
+permite alternar lustro/década y valores totales o proporcionales.
 
 ### Buenas prácticas con WDQS
 

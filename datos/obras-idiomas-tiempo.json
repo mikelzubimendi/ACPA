@@ -4,7 +4,7 @@
     "titulo": "Idioma de los trabajos en el tiempo",
     "descripcion": "Trabajos por período e idioma (P577 y P407). Se puede agrupar por lustro o década, y ver el total de trabajos o la proporción de cada idioma.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-09T23:23:23+00:00",
+    "generado": "2026-12-10T02:03:17+00:00",
     "total": 728,
     "categorias": 5,
     "nota": "La última década o lustro puede estar incompleto: los datos llegan hasta 2026.",
@@ -21,6 +21,7 @@
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
+    "unidad": "",
     "consulta": "# Cruce de idioma (P407) y fecha de publicación (P577) de las obras cuyo\n# tema principal (P921) es \"arqueología de la costa patagónica argentina\"\n# (Q115632712).\n#\n# El script toma la fecha más antigua de cada obra, une los pares\n# ítem-idioma de los dos endpoints y arma la serie por década.\n\nSELECT DISTINCT ?item ?idioma ?idiomaLabel ?fecha WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P407 ?idioma .\n  ?item wdt:P577 ?fecha .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {

@@ -4,7 +4,7 @@
     "titulo": "Género de los autores",
     "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
     "tipo": "torta",
-    "generado": "2026-12-09T23:23:21+00:00",
+    "generado": "2026-12-10T02:03:14+00:00",
     "total": 724,
     "categorias": 2,
     "nota": "Una misma persona puede aparecer en varias autorías. 2 autorías no tienen género declarado y no se incluyen. 4 trabajos no tienen primer autor identificado (P1545 = 1). 1 primer autor no tiene género declarado.",
@@ -27,6 +27,7 @@
       "total": "autorías",
       "primer": "obras"
     },
+    "unidad": "",
     "consulta": "# Autorías de las obras cuyo tema principal (P921) es \"arqueología de la costa\n# patagónica argentina\" (Q115632712).\n#\n# Devuelve cada autoría con el orden dentro de la serie (P1545), que permite\n# identificar al primer autor cuando vale \"1\". El género (P21) de cada autor\n# se resuelve en el script contra la API de Wikidata, porque el endpoint\n# scholarly no lo devuelve.\n\nSELECT DISTINCT ?item ?autor ?orden WHERE {\n  ?item wdt:P921 wd:Q115632712 ;\n        p:P50 ?declaracion .\n  ?declaracion ps:P50 ?autor .\n  OPTIONAL { ?declaracion pq:P1545 ?orden . }\n}\n",
     "fuentes": [
       {
