@@ -1,0 +1,11 @@
+# Provincias argentinas (P921) y fecha de publicación (P577) de las obras
+# cuyo tema principal es "arqueología de la costa patagónica argentina"
+# (Q115632712): Buenos Aires, Río Negro, Chubut y Santa Cruz.
+
+SELECT DISTINCT ?item ?tema ?temaLabel ?fecha WHERE {
+  ?item wdt:P921 wd:Q115632712 ;
+        wdt:P921 ?tema .
+  VALUES ?tema { wd:Q44754 wd:Q44802 wd:Q45007 wd:Q44821 }
+  OPTIONAL { ?item wdt:P577 ?fecha . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}

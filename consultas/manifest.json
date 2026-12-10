@@ -5,7 +5,8 @@
     {
       "id": "obras",
       "orden": 100,
-      "titulo": "Obras sobre arqueología de la costa patagónica argentina",      "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
+      "titulo": "Obras sobre arqueología de la costa patagónica argentina",
+      "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
       "clave": "item",
       "archivo": "obras.rq",
@@ -24,6 +25,58 @@
         { "campo": "fecha", "titulo": "Fecha", "tipo": "fecha" },
         { "campo": "doi", "titulo": "DOI", "tipo": "doi" },
         { "campo": "fuentes", "titulo": "Fuente", "tipo": "lista" }
+      ]
+    },
+    {
+      "id": "obras-provincias",
+      "orden": 15,
+      "titulo": "Trabajos según provincia",
+      "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
+      "tipo": "torta",
+      "clave": "item",
+      "agregar": "tema",
+      "incluir": ["Q44754", "Q44802", "Q45007", "Q44821"],
+      "base": "obras",
+      "ancho": "completo",
+      "unidad": "menciones",
+      "nota": "Un trabajo puede mencionar más de una provincia.",
+      "archivo": "provincias.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
+      ]
+    },
+    {
+      "id": "obras-provincias-tiempo",
+      "orden": 16,
+      "titulo": "Provincias en el tiempo",
+      "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
+      "tipo": "barras-apiladas",
+      "clave": "item",
+      "base": "obras",
+      "cruce": { "campo": "tema", "periodos": { "decada": 10, "lustro": 5 } },
+      "incluir": ["Q44754", "Q44802", "Q45007", "Q44821"],
+      "periodos": ["lustro", "decada"],
+      "porDefecto": "decada",
+      "unidad": "menciones",
+      "nota": "Un trabajo puede mencionar más de una provincia.",
+      "ejeY": "Menciones",
+      "archivo": "provincias-tiempo.rq",
+      "fuentes": [
+        {
+          "nombre": "WDQS principal",
+          "endpoint": "https://query-next.wikidata.org/sparql"
+        },
+        {
+          "nombre": "WDQS scholarly",
+          "endpoint": "https://query-scholarly-next.wikidata.org/sparql"
+        }
       ]
     },
     {

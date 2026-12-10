@@ -249,6 +249,7 @@ def agregar_por_propiedad(
     campo = vista.get("agregar", "tipo")
     campo_etiqueta = f"{campo}Label"
     excluir = set(vista.get("excluir", []))
+    incluir = set(vista.get("incluir", []))
 
     pares: set[tuple[str, str]] = set()
     items: set[str] = set()
@@ -259,7 +260,10 @@ def agregar_por_propiedad(
             item, valor = fila.get("item"), fila.get(campo)
             if not item or not valor:
                 continue
-            if valor.rsplit("/", 1)[-1] in excluir:
+            qid = valor.rsplit("/", 1)[-1]
+            if qid in excluir:
+                continue
+            if incluir and qid not in incluir:
                 continue
             pares.add((item, valor))
             items.add(item)
@@ -543,6 +547,7 @@ def cruzar_tiempo(
     campo = cruce["campo"]
     periodos = cruce.get("periodos") or {"decada": 10}
     periodos = {clave: int(paso) for clave, paso in periodos.items()}
+    incluir = set(vista.get("incluir", []))
 
     pares: set[tuple[str, str]] = set()
     items: set[str] = set()
@@ -553,6 +558,8 @@ def cruzar_tiempo(
         for fila in filas:
             item, valor = fila.get("item"), fila.get(campo)
             if not item or not valor:
+                continue
+            if incluir and valor.rsplit("/", 1)[-1] not in incluir:
                 continue
             pares.add((item, valor))
             items.add(item)

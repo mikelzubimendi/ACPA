@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-10T02:43:47+00:00",
+  "generado": "2026-12-10T11:24:20+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -11,6 +11,24 @@
       "total": 729,
       "categorias": 0,
       "orden": 100
+    },
+    {
+      "id": "obras-provincias",
+      "titulo": "Trabajos según provincia",
+      "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
+      "tipo": "torta",
+      "total": 714,
+      "categorias": 4,
+      "orden": 15
+    },
+    {
+      "id": "obras-provincias-tiempo",
+      "titulo": "Provincias en el tiempo",
+      "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
+      "tipo": "barras-apiladas",
+      "total": 805,
+      "categorias": 4,
+      "orden": 16
     },
     {
       "id": "obras-tipos",

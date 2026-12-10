@@ -34,6 +34,8 @@ consultas/
   genero.rq            # autorías y primer autor (P50, P1545) por género (P21)
   genero-tiempo.rq     # autorías por género (P21) y fecha (P577)
   idiomas-tiempo.rq    # cruce de idioma (P407) y fecha (P577)
+  provincias.rq        # provincias (P921) mencionadas por los trabajos
+  provincias-tiempo.rq # provincias (P921) por fecha (P577)
 scripts/
   actualizar_datos.py  # ejecuta las consultas y genera datos/*.json
 datos/                 # snapshot de resultados (se versiona)
@@ -43,6 +45,8 @@ datos/                 # snapshot de resultados (se versiona)
   obras-idiomas-tiempo.json
   obras-genero.json
   obras-genero-tiempo.json
+  obras-provincias.json
+  obras-provincias-tiempo.json
   obras-por-tiempo.json
   obras-por-fuente.json
   resumen.json
@@ -112,8 +116,8 @@ Tipos de vista disponibles: `tabla`, `barras`, `torta` y `barras-apiladas`. Los 
 se generan a partir de una vista existente, en la sección `derivadas`. Para distribuciones
 por una propiedad de Wikidata, como `P31`, se agrega `"agregar": "tipo"` a la vista y la
 consulta debe devolver `?item`, `?tipo` y `?tipoLabel`. Se pueden excluir valores con
-`"excluir"` (lista de QID), renombrar con `"etiquetas"` (QID → texto) y la distribución
-se ordena de mayor a menor.
+`"excluir"` (lista de QID), limitar a un conjunto con `"incluir"` (lista de QID),
+renombrar con `"etiquetas"` (QID → texto) y la distribución se ordena de mayor a menor.
 
 Para un cruce de una categoría con el tiempo, se usa `"cruce": { "campo": "idioma",
 "periodos": { "decada": 10, "lustro": 5 } }`; la consulta debe devolver `?item`,

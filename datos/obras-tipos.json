@@ -4,7 +4,7 @@
     "titulo": "Trabajos según tipo de publicación",
     "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
     "tipo": "torta",
-    "generado": "2026-12-10T02:43:48+00:00",
+    "generado": "2026-12-10T11:24:29+00:00",
     "total": 729,
     "categorias": 8,
     "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión». 729 trabajos suman 730 clasificaciones: algunos tienen más de un valor.",

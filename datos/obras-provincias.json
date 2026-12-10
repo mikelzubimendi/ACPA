@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "id": "obras-provincias",
+    "titulo": "Trabajos según provincia",
+    "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
+    "tipo": "torta",
+    "generado": "2026-12-10T11:24:25+00:00",
+    "total": 714,
+    "categorias": 4,
+    "nota": "Un trabajo puede mencionar más de una provincia. 714 trabajos suman 805 clasificaciones: algunos tienen más de un valor. 15 trabajos no tienen este dato declarado y no se incluyen.",
+    "ancho": "completo",
+    "orden": 15,
+    "ejeX": "",
+    "ejeY": "",
+    "modos": [],
+    "periodos": [],
+    "porDefecto": "",
+    "conjuntoPorDefecto": "",
+    "series": [],
+    "etiquetasSeries": {},
+    "unidades": {},
+    "unidad": "menciones",
+    "consulta": "# Provincias argentinas mencionadas como tema principal (P921) de las obras\n# cuyo tema principal es \"arqueología de la costa patagónica argentina\"\n# (Q115632712): Buenos Aires, Río Negro, Chubut y Santa Cruz.\n\nSELECT DISTINCT ?item ?tema ?temaLabel WHERE {\n  ?item wdt:P921 wd:Q115632712 ;\n        wdt:P921 ?tema .\n  VALUES ?tema { wd:Q44754 wd:Q44802 wd:Q45007 wd:Q44821 }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
+    "fuentes": [
+      {
+        "nombre": "WDQS principal",
+        "endpoint": "https://query-next.wikidata.org/sparql",
+        "filas": 116
+      },
+      {
+        "nombre": "WDQS scholarly",
+        "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
+        "filas": 689
+      }
+    ]
+  },
+  "columnas": [],
+  "filas": [
+    {
+      "etiqueta": "Provincia de Santa Cruz",
+      "valor": 419
+    },
+    {
+      "etiqueta": "Provincia de Río Negro",
+      "valor": 192
+    },
+    {
+      "etiqueta": "Provincia de Chubut",
+      "valor": 153
+    },
+    {
+      "etiqueta": "Provincia de Buenos Aires",
+      "valor": 41
+    }
+  ]
+}

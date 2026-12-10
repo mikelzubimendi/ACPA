@@ -778,7 +778,8 @@ function renderGrafico(contenedor, datos, meta) {
       (total, fila) => total + Number(fila.valor || 0),
       0,
     );
-    const unidad = (meta.unidades || {})[grafico.clave] || "en total";
+    const unidad =
+      (meta.unidades || {})[grafico.clave] || meta.unidad || "en total";
     tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
       suma,
     )} ${unidad}`;
@@ -825,7 +826,8 @@ async function renderVista(contenedor, meta) {
   const datos = await cargarJSON(`datos/${meta.id}.json`);
   const tarjeta = crearTarjeta(
     { ...datos.meta, titulo: meta.titulo, descripcion: meta.descripcion },
-    datos.meta.tipo === "torta" || datos.meta.ancho === "mitad",
+    datos.meta.ancho === "mitad" ||
+      (datos.meta.tipo === "torta" && datos.meta.ancho !== "completo"),
   );
   contenedor.append(tarjeta);
   const cuerpo = tarjeta.querySelector(".tarjeta__cuerpo");
