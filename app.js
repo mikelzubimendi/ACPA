@@ -354,7 +354,19 @@ function renderApiladas(contenedor, datos, meta) {
       : ["totales", "proporcionales"];
   const nombresModo = { totales: "Totales", proporcionales: "Proporcionales (%)" };
 
-  const disponibles = datos.periodos || {};
+  const grupos = datos.conjuntos || null;
+  const clavesGrupo = grupos
+    ? (Array.isArray(meta.series) && meta.series.length
+        ? meta.series.filter((clave) => grupos[clave])
+        : Object.keys(grupos))
+    : [];
+  const grupoActivo = clavesGrupo.includes(meta.conjuntoPorDefecto)
+    ? meta.conjuntoPorDefecto
+    : clavesGrupo[0] || "";
+
+  let disponibles = grupos
+    ? grupos[grupoActivo]?.periodos || {}
+    : datos.periodos || {};
   const periodos =
     Array.isArray(meta.periodos) && meta.periodos.length
       ? meta.periodos.filter((clave) => disponibles[clave])
@@ -365,6 +377,25 @@ function renderApiladas(contenedor, datos, meta) {
 
   const controles = document.createElement("div");
   controles.className = "opciones-fila";
+
+  let barraGrupos = null;
+  if (clavesGrupo.length > 1) {
+    barraGrupos = document.createElement("div");
+    barraGrupos.className = "opciones";
+    barraGrupos.setAttribute("role", "group");
+    barraGrupos.setAttribute("aria-label", "Elegir autores");
+    for (const clave of clavesGrupo) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "opcion";
+      boton.dataset.conjunto = clave;
+      boton.textContent =
+        (meta.etiquetasSeries || {})[clave] || clave;
+      boton.setAttribute("aria-pressed", String(clave === grupoActivo));
+      barraGrupos.append(boton);
+    }
+    controles.append(barraGrupos);
+  }
 
   let barraPeriodos = null;
   if (periodos.length > 1) {
@@ -409,6 +440,7 @@ function renderApiladas(contenedor, datos, meta) {
   const fuente = disponibles[porDefecto] || { etiquetas: [], series: [] };
   const grafico = {
     canvas,
+    conjunto: grupoActivo,
     periodo: porDefecto,
     etiquetas: fuente.etiquetas,
     series: fuente.series,
@@ -421,10 +453,54 @@ function renderApiladas(contenedor, datos, meta) {
   graficos.push(grafico);
   dibujarApiladas(grafico);
 
+  const tarjeta = contenedor.closest(".tarjeta");
+  const actualizarConteo = () => {
+    const suma = grafico.series.reduce(
+      (total, serie) =>
+        total + serie.valores.reduce((parcial, valor) => parcial + valor, 0),
+      0,
+    );
+    const unidad =
+      (meta.unidades || {})[grafico.conjunto] || meta.unidad || "en total";
+    tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
+      suma,
+    )} ${unidad}`;
+  };
+  actualizarConteo();
+
   const refrescar = () => {
     if (grafico.instancia) grafico.instancia.destroy();
     dibujarApiladas(grafico);
   };
+
+  const cargarFuente = (clave) => {
+    const fuente = disponibles[clave];
+    if (!fuente) return;
+    grafico.periodo = clave;
+    grafico.etiquetas = fuente.etiquetas;
+    grafico.series = fuente.series;
+    grafico.ejeX = EJES_PERIODO[clave] || meta.ejeX || "";
+  };
+
+  if (barraGrupos) {
+    barraGrupos.addEventListener("click", (evento) => {
+      const boton = evento.target.closest("button");
+      if (!boton || boton.dataset.conjunto === grafico.conjunto) return;
+      const clave = boton.dataset.conjunto;
+      if (!grupos[clave]) return;
+      grafico.conjunto = clave;
+      disponibles = grupos[clave].periodos || {};
+      for (const otro of barraGrupos.children) {
+        otro.setAttribute(
+          "aria-pressed",
+          String(otro.dataset.conjunto === clave),
+        );
+      }
+      cargarFuente(grafico.periodo);
+      refrescar();
+      actualizarConteo();
+    });
+  }
 
   if (barraPeriodos) {
     barraPeriodos.addEventListener("click", (evento) => {
@@ -432,17 +508,15 @@ function renderApiladas(contenedor, datos, meta) {
       if (!boton || boton.dataset.periodo === grafico.periodo) return;
       const clave = boton.dataset.periodo;
       if (!disponibles[clave]) return;
-      grafico.periodo = clave;
-      grafico.etiquetas = disponibles[clave].etiquetas;
-      grafico.series = disponibles[clave].series;
-      grafico.ejeX = EJES_PERIODO[clave] || meta.ejeX || "";
       for (const otro of barraPeriodos.children) {
         otro.setAttribute(
           "aria-pressed",
           String(otro.dataset.periodo === clave),
         );
       }
+      cargarFuente(clave);
       refrescar();
+      actualizarConteo();
     });
   }
 
@@ -458,11 +532,6 @@ function renderApiladas(contenedor, datos, meta) {
     }
     refrescar();
   });
-
-  const tarjeta = contenedor.closest(".tarjeta");
-  tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
-    meta.total,
-  )} ${meta.unidad || "en total"}`;
 
   if (meta.nota) {
     const nota = document.createElement("p");

@@ -404,45 +404,16 @@ def agregar_genero(
     )
 
 
-def cruzar_genero_tiempo(
-    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
-) -> dict:
-    """Cruza el género de los autores con el año de publicación.
-
-    Cuenta autorías (no personas únicas) y arma una serie por período y
-    género. El género se resuelve vía API porque el endpoint scholarly no
-    devuelve P21.
-    """
-    cruce = vista.get("cruceGenero", {})
-    periodos = cruce.get("periodos") or {"decada": 10}
-
-    pares: set[tuple[str, str]] = set()
-    anios: dict[str, int] = {}
-
-    for _, filas in conjuntos:
-        for fila in filas:
-            item, autor = fila.get("item"), fila.get("autor")
-            if not item or not autor:
-                continue
-            pares.add((item, autor.rsplit("/", 1)[-1]))
-            valor = anio(fila, "fecha")
-            if valor is not None:
-                anios[item] = min(anios.get(item, 9999), valor)
-
-    generos = generos_wikidata({autor for _, autor in pares})
-    etiquetas = etiquetas_wikidata(set(generos.values()))
-    conteo_total = collections.Counter(
-        generos[autor]
-        for item, autor in pares
-        if autor in generos and item in anios
-    )
-    orden = sorted(
-        conteo_total,
-        key=lambda qid: (-conteo_total[qid], etiquetas.get(qid, qid)),
-    )
-
+def _periodos_por_genero(
+    pares: set[tuple[str, str]],
+    anios: dict[str, int],
+    generos: dict[str, str],
+    etiquetas: dict[str, str],
+    orden: list[str],
+    periodos: dict[str, int],
+) -> dict[str, dict]:
+    """Arma, para cada período, la serie apilada por género."""
     salida: dict[str, dict] = {}
-    total = 0
     for clave, paso in periodos.items():
         paso = int(paso)
         conteo: collections.Counter[tuple[int, str]] = collections.Counter()
@@ -463,15 +434,77 @@ def cruzar_genero_tiempo(
             }
             for qid in orden
         ]
-        if clave == next(iter(periodos)):
-            total = sum(sum(serie["valores"]) for serie in series)
         salida[clave] = {
             "etiquetas": [str(corte) for corte in cortes],
             "series": series,
         }
+    return salida
+
+
+def cruzar_genero_tiempo(
+    conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
+) -> dict:
+    """Cruza el género de los autores con el año de publicación.
+
+    Cuenta autorías (no personas únicas) y arma dos conjuntos: todas las
+    autorías y solo las del primer autor (P1545 = "1"). El género se resuelve
+    vía API porque el endpoint scholarly no devuelve P21.
+    """
+    cruce = vista.get("cruceGenero", {})
+    periodos = cruce.get("periodos") or {"decada": 10}
+
+    pares: set[tuple[str, str]] = set()
+    primeros: set[tuple[str, str]] = set()
+    anios: dict[str, int] = {}
+
+    for _, filas in conjuntos:
+        for fila in filas:
+            item, autor = fila.get("item"), fila.get("autor")
+            if not item or not autor:
+                continue
+            autor = autor.rsplit("/", 1)[-1]
+            pares.add((item, autor))
+            if (fila.get("orden") or "").strip() == "1":
+                primeros.add((item, autor))
+            valor = anio(fila, "fecha")
+            if valor is not None:
+                anios[item] = min(anios.get(item, 9999), valor)
+
+    generos = generos_wikidata({autor for _, autor in pares})
+    etiquetas = etiquetas_wikidata(set(generos.values()))
+    conteo_total = collections.Counter(
+        generos[autor]
+        for item, autor in pares
+        if autor in generos and item in anios
+    )
+    orden = sorted(
+        conteo_total,
+        key=lambda qid: (-conteo_total[qid], etiquetas.get(qid, qid)),
+    )
+
+    conjuntos_series = {
+        "total": {
+            "periodos": _periodos_por_genero(
+                pares, anios, generos, etiquetas, orden, periodos
+            )
+        },
+        "primer": {
+            "periodos": _periodos_por_genero(
+                primeros, anios, generos, etiquetas, orden, periodos
+            )
+        },
+    }
+    primera_clave = next(iter(periodos))
+    total = sum(
+        sum(serie["valores"])
+        for serie in conjuntos_series["total"]["periodos"][primera_clave]["series"]
+    )
 
     sin_genero = sum(1 for _, autor in pares if autor not in generos)
     sin_fecha = len({item for item, _ in pares if item not in anios})
+    sin_primer = len({item for item, _ in pares}) - len(
+        {item for item, _ in primeros}
+    )
     notas = []
     if vista.get("nota"):
         notas.append(vista["nota"])
@@ -483,9 +516,14 @@ def cruzar_genero_tiempo(
         notas.append(
             f"{sin_fecha} trabajos no tienen fecha válida y no se incluyen."
         )
+    if sin_primer:
+        notas.append(
+            f"{sin_primer} trabajos no tienen primer autor identificado "
+            "(P1545 = 1)."
+        )
 
     return {
-        "periodos": salida,
+        "conjuntos": conjuntos_series,
         "total": total,
         "categorias": len(orden),
         "items": len({item for item, _ in pares}),
@@ -629,7 +667,7 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
         categorias = cruce["categorias"]
         items_con_dato = cruce["items"]
         nota = cruce["nota"]
-        extra = {"periodos": cruce["periodos"]}
+        extra = {"conjuntos": cruce["conjuntos"]}
     elif vista.get("genero"):
         series, total, categorias, nota = agregar_genero(conjuntos, vista)
         filas = []
@@ -674,6 +712,7 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
             "modos": vista.get("modos", []),
             "periodos": vista.get("periodos", []),
             "porDefecto": vista.get("porDefecto", ""),
+            "conjuntoPorDefecto": vista.get("conjuntoPorDefecto", ""),
             "series": vista.get("series", []),
             "etiquetasSeries": vista.get("etiquetasSeries", {}),
             "unidades": vista.get("unidades", {}),

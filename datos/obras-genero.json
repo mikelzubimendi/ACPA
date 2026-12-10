@@ -4,7 +4,7 @@
     "titulo": "Género de los autores",
     "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
     "tipo": "torta",
-    "generado": "2026-12-10T02:03:14+00:00",
+    "generado": "2026-12-10T02:20:38+00:00",
     "total": 724,
     "categorias": 2,
     "nota": "Una misma persona puede aparecer en varias autorías. 2 autorías no tienen género declarado y no se incluyen. 4 trabajos no tienen primer autor identificado (P1545 = 1). 1 primer autor no tiene género declarado.",
@@ -15,6 +15,7 @@
     "modos": [],
     "periodos": [],
     "porDefecto": "total",
+    "conjuntoPorDefecto": "",
     "series": [
       "total",
       "primer"

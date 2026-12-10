@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-10T02:02:55+00:00",
+  "generado": "2026-12-10T02:20:19+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -51,7 +51,7 @@
     {
       "id": "obras-genero-tiempo",
       "titulo": "Género de los autores en el tiempo",
-      "descripcion": "Autorías por período y género (P577 y P21). Se puede agrupar por lustro o década, y ver los totales o la proporción de cada género.",
+      "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
       "tipo": "barras-apiladas",
       "total": 1663,
       "categorias": 2,

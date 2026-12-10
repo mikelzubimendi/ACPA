@@ -4,7 +4,7 @@
     "titulo": "Idioma de los trabajos en el tiempo",
     "descripcion": "Trabajos por período e idioma (P577 y P407). Se puede agrupar por lustro o década, y ver el total de trabajos o la proporción de cada idioma.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-10T02:03:17+00:00",
+    "generado": "2026-12-10T02:20:40+00:00",
     "total": 728,
     "categorias": 5,
     "nota": "La última década o lustro puede estar incompleto: los datos llegan hasta 2026.",
@@ -18,6 +18,7 @@
       "decada"
     ],
     "porDefecto": "decada",
+    "conjuntoPorDefecto": "",
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
