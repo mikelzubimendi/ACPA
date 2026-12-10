@@ -4,8 +4,8 @@
     "titulo": "Obras sobre arqueología de la costa patagónica argentina",
     "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
     "tipo": "tabla",
-    "generado": "2026-12-10T02:20:22+00:00",
-    "total": 728,
+    "generado": "2026-12-10T02:41:07+00:00",
+    "total": 729,
     "categorias": 0,
     "nota": "",
     "ancho": "",
@@ -25,7 +25,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 97
+        "filas": 98
       },
       {
         "nombre": "WDQS scholarly",
@@ -912,6 +912,16 @@
       "itemDescription": "Libro científico publicado en 2014",
       "fecha": "2014-01-01T00:00:00Z",
       "doi": "10.30861/9781407312286",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142442017",
+      "itemLabel": "Smoke on the Water: The Technology of the Steamer Presidente Roca and Its Implications for Navigation in Argentinian Patagonia",
+      "itemDescription": "capitulo de libro académico publicado en 2023",
+      "fecha": "2023-12-01T00:00:00Z",
+      "doi": "10.2307/jj.10539933.34",
       "fuentes": [
         "WDQS principal"
       ]

@@ -1,14 +1,14 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-10T02:20:19+00:00",
+  "generado": "2026-12-10T02:41:06+00:00",
   "vistas": [
     {
       "id": "obras",
       "titulo": "Obras sobre arqueología de la costa patagónica argentina",
       "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
       "tipo": "tabla",
-      "total": 728,
+      "total": 729,
       "categorias": 0,
       "orden": 100
     },
@@ -17,7 +17,7 @@
       "titulo": "Trabajos según tipo de publicación",
       "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
       "tipo": "torta",
-      "total": 727,
+      "total": 729,
       "categorias": 8,
       "orden": 20
     },
@@ -26,7 +26,7 @@
       "titulo": "Trabajos según idioma",
       "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
       "tipo": "barras",
-      "total": 728,
+      "total": 729,
       "categorias": 5,
       "orden": 30
     },
@@ -35,7 +35,7 @@
       "titulo": "Género de los autores",
       "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
       "tipo": "torta",
-      "total": 724,
+      "total": 725,
       "categorias": 2,
       "orden": 90
     },
@@ -44,7 +44,7 @@
       "titulo": "Idioma de los trabajos en el tiempo",
       "descripcion": "Trabajos por período e idioma (P577 y P407). Se puede agrupar por lustro o década, y ver el total de trabajos o la proporción de cada idioma.",
       "tipo": "barras-apiladas",
-      "total": 728,
+      "total": 729,
       "categorias": 5,
       "orden": 35
     },
@@ -53,7 +53,7 @@
       "titulo": "Género de los autores en el tiempo",
       "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
       "tipo": "barras-apiladas",
-      "total": 1663,
+      "total": 1665,
       "categorias": 2,
       "orden": 36
     },
@@ -62,7 +62,7 @@
       "titulo": "Cantidad de trabajos por período",
       "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
       "tipo": "barras",
-      "total": 728,
+      "total": 729,
       "orden": 10
     },
     {
@@ -70,7 +70,7 @@
       "titulo": "Obras por endpoint",
       "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
       "tipo": "torta",
-      "total": 728,
+      "total": 729,
       "orden": 95
     }
   ]

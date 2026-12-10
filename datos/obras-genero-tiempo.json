@@ -4,8 +4,8 @@
     "titulo": "Género de los autores en el tiempo",
     "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-10T02:20:52+00:00",
-    "total": 1663,
+    "generado": "2026-12-10T02:41:21+00:00",
+    "total": 1665,
     "categorias": 2,
     "nota": "Una misma persona puede aparecer en varias autorías. En los primeros períodos las proporciones se basan en pocos casos. 2 autorías no tienen género declarado y no se incluyen. 4 trabajos no tienen primer autor identificado (P1545 = 1).",
     "ancho": "",
@@ -37,7 +37,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 229
+        "filas": 231
       },
       {
         "nombre": "WDQS scholarly",
@@ -91,7 +91,7 @@
                 32,
                 251,
                 415,
-                161
+                162
               ]
             },
             {
@@ -113,7 +113,7 @@
                 31,
                 216,
                 337,
-                94
+                95
               ]
             }
           ]
@@ -189,7 +189,7 @@
                 173,
                 163,
                 252,
-                123,
+                124,
                 38
               ]
             },
@@ -227,7 +227,7 @@
                 156,
                 137,
                 200,
-                71,
+                72,
                 23
               ]
             }
@@ -299,7 +299,7 @@
                 12,
                 75,
                 137,
-                29
+                30
               ]
             }
           ]
@@ -413,7 +413,7 @@
                 53,
                 55,
                 82,
-                22,
+                23,
                 7
               ]
             }
