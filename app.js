@@ -460,10 +460,20 @@ function renderApiladas(contenedor, datos, meta) {
         total + serie.valores.reduce((parcial, valor) => parcial + valor, 0),
       0,
     );
+    // Cuando la vista cuenta personas únicas, el total del encabezado es la
+    // cantidad de personas, no la suma de las barras de cada período. Solo se
+    // aplica a la serie por defecto: las demás (por ejemplo, «Primer autor»)
+    // mantienen la suma de sus barras.
+    const cantidad =
+      meta.conteoUnico &&
+      grafico.conjunto === meta.conjuntoPorDefecto &&
+      Number.isFinite(Number(meta.total))
+        ? Number(meta.total)
+        : suma;
     const unidad =
       (meta.unidades || {})[grafico.conjunto] || meta.unidad || "en total";
     tarjeta.querySelector(".tarjeta__conteo").textContent = `${numero.format(
-      suma,
+      cantidad,
     )} ${unidad}`;
   };
   actualizarConteo();

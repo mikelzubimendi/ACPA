@@ -418,17 +418,29 @@ def _periodos_por_genero(
     etiquetas: dict[str, str],
     orden: list[str],
     periodos: dict[str, int],
+    unico: bool = False,
 ) -> dict[str, dict]:
-    """Arma, para cada período, la serie apilada por género."""
+    """Arma, para cada período, la serie apilada por género.
+
+    Con ``unico=True`` cada autor se cuenta una sola vez por período, aunque
+    firme varias obras en el mismo período, y aparece en cada período en el
+    que publicó. Con ``unico=False`` se cuenta cada par obra-autor.
+    """
     salida: dict[str, dict] = {}
     for clave, paso in periodos.items():
         paso = int(paso)
         conteo: collections.Counter[tuple[int, str]] = collections.Counter()
+        vistos: set[tuple[int, str]] = set()
         for item, autor in pares:
             genero, valor = generos.get(autor), anios.get(item)
             if genero is None or valor is None:
                 continue
-            conteo[(valor - valor % paso, genero)] += 1
+            corte = valor - valor % paso
+            if unico:
+                if (corte, autor) in vistos:
+                    continue
+                vistos.add((corte, autor))
+            conteo[(corte, genero)] += 1
 
         cortes = sorted({corte for corte, _ in conteo})
         if cortes:
@@ -453,9 +465,9 @@ def cruzar_genero_tiempo(
 ) -> dict:
     """Cruza el género de los autores con el año de publicación.
 
-    Cuenta autorías (no personas únicas) y arma dos conjuntos: todas las
-    autorías y solo las del primer autor (P1545 = "1"). El género se resuelve
-    vía API porque el endpoint scholarly no devuelve P21.
+    Cuenta personas únicas por período y arma dos conjuntos: todos los autores
+    y el primer autor de cada obra (P1545 = "1"). El género se resuelve vía API
+    porque el endpoint scholarly no devuelve P21.
     """
     cruce = vista.get("cruceGenero", {})
     periodos = cruce.get("periodos") or {"decada": 10}
@@ -477,12 +489,13 @@ def cruzar_genero_tiempo(
             if valor is not None:
                 anios[item] = min(anios.get(item, 9999), valor)
 
-    generos = generos_wikidata({autor for _, autor in pares})
+    autores = {autor for _, autor in pares}
+    autores_con_fecha = {autor for item, autor in pares if item in anios}
+
+    generos = generos_wikidata(autores)
     etiquetas = etiquetas_wikidata(set(generos.values()))
     conteo_total = collections.Counter(
-        generos[autor]
-        for item, autor in pares
-        if autor in generos and item in anios
+        generos[autor] for autor in autores_con_fecha if autor in generos
     )
     orden = sorted(
         conteo_total,
@@ -492,7 +505,7 @@ def cruzar_genero_tiempo(
     conjuntos_series = {
         "total": {
             "periodos": _periodos_por_genero(
-                pares, anios, generos, etiquetas, orden, periodos
+                pares, anios, generos, etiquetas, orden, periodos, unico=True
             )
         },
         "primer": {
@@ -501,13 +514,11 @@ def cruzar_genero_tiempo(
             )
         },
     }
-    primera_clave = next(iter(periodos))
     total = sum(
-        sum(serie["valores"])
-        for serie in conjuntos_series["total"]["periodos"][primera_clave]["series"]
+        1 for autor in autores_con_fecha if autor in generos
     )
 
-    sin_genero = sum(1 for _, autor in pares if autor not in generos)
+    sin_genero = sum(1 for autor in autores if autor not in generos)
     sin_fecha = len({item for item, _ in pares if item not in anios})
     sin_primer = len({item for item, _ in pares}) - len(
         {item for item, _ in primeros}
@@ -515,9 +526,11 @@ def cruzar_genero_tiempo(
     notas = []
     if vista.get("nota"):
         notas.append(vista["nota"])
-    if sin_genero:
+    if sin_genero == 1:
+        notas.append("1 autor no tiene género declarado y no se incluye.")
+    elif sin_genero:
         notas.append(
-            f"{sin_genero} autorías no tienen género declarado y no se incluyen."
+            f"{sin_genero} autores no tienen género declarado y no se incluyen."
         )
     if sin_fecha:
         notas.append(
@@ -726,6 +739,7 @@ def actualizar(vista: dict, derivadas: list[dict], totales: dict | None = None) 
             "series": vista.get("series", []),
             "etiquetasSeries": vista.get("etiquetasSeries", {}),
             "unidades": vista.get("unidades", {}),
+            "conteoUnico": vista.get("conteoUnico", False),
             "unidad": vista.get("unidad", ""),
             "consulta": consulta,
             "fuentes": fuentes_meta,

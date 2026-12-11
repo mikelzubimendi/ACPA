@@ -1,7 +1,7 @@
 {
   "titulo": "Arqueología de la costa patagónica argentina",
   "descripcion": "Obras y publicaciones de Wikidata vinculadas al tema «arqueología de la costa patagónica argentina» (Q115632712).",
-  "generado": "2026-12-11T11:03:33+00:00",
+  "generado": "2026-12-11T11:34:57+00:00",
   "vistas": [
     {
       "id": "obras",
@@ -69,9 +69,9 @@
     {
       "id": "obras-genero-tiempo",
       "titulo": "Género de los autores en el tiempo",
-      "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
+      "descripcion": "Autores únicos por período y género (P577 y P21). Cada persona se cuenta una vez por período, aunque firme varias obras; si publicó en varios períodos aparece en cada uno. En «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
       "tipo": "barras-apiladas",
-      "total": 1676,
+      "total": 394,
       "categorias": 2,
       "orden": 80
     },
@@ -81,6 +81,7 @@
       "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
       "tipo": "barras",
       "total": 731,
+      "categorias": 0,
       "orden": 10
     },
     {
@@ -89,6 +90,7 @@
       "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
       "tipo": "torta",
       "total": 731,
+      "categorias": 0,
       "orden": 90
     }
   ]

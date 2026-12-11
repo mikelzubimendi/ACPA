@@ -180,7 +180,7 @@
       "id": "obras-genero-tiempo",
       "orden": 80,
       "titulo": "Género de los autores en el tiempo",
-      "descripcion": "Autorías por período y género (P577 y P21). Se puede ver el conjunto de todas las autorías o solo las del primer autor, agrupar por lustro o década y mostrar totales o proporciones.",
+      "descripcion": "Autores únicos por período y género (P577 y P21). Cada persona se cuenta una vez por período, aunque firme varias obras; si publicó en varios períodos aparece en cada uno. En «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
       "tipo": "barras-apiladas",
       "clave": "item",
       "cruceGenero": { "periodos": { "decada": 10, "lustro": 5 } },
@@ -188,10 +188,11 @@
       "porDefecto": "decada",
       "series": ["total", "primer"],
       "conjuntoPorDefecto": "total",
+      "conteoUnico": true,
       "etiquetasSeries": { "total": "Todos los autores", "primer": "Primer autor" },
-      "unidades": { "total": "autorías", "primer": "obras" },
-      "nota": "Una misma persona puede aparecer en varias autorías. En los primeros períodos las proporciones se basan en pocos casos.",
-      "ejeY": "Autorías",
+      "unidades": { "total": "autores", "primer": "obras" },
+      "nota": "Cada persona se cuenta una vez por período; si publicó en varios períodos aparece en cada uno. En los primeros períodos las proporciones se basan en pocos casos.",
+      "ejeY": "Autores",
       "archivo": "genero-tiempo.rq",
       "fuentes": [
         {

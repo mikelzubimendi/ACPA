@@ -134,9 +134,10 @@ solo quienes figuran como primer autor (`P1545 = 1`).
 
 Para cruzar el género de los autores con el tiempo se usa `"cruceGenero": { "periodos":
 { "decada": 10, "lustro": 5 } }`; la consulta debe devolver `?item`, `?autor`, `?orden`
-y `?fecha`. El script resuelve los géneros y arma la serie apilada por período para
-todas las autorías y para el primer autor; el gráfico permite alternar el conjunto,
-lustro/década y valores totales o proporcionales.
+y `?fecha`. El script resuelve los géneros y arma la serie apilada de personas únicas
+por período: cada autor se cuenta una vez en cada período en el que publicó, y el primer
+autor se cuenta una vez por obra. Con `"conteoUnico": true` el encabezado muestra el
+total de personas únicas en lugar de la suma de las barras.
 
 ### Buenas prácticas con WDQS
 
