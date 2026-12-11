@@ -597,6 +597,114 @@ function bloqueConsulta(meta) {
   `;
 }
 
+function bloqueAcciones(meta) {
+  return `
+    <div class="acciones-datos">
+      ${bloqueConsulta(meta)}
+      <button type="button" class="accion-datos" data-csv title="Descargar los datos de esta vista en CSV">Descargar CSV</button>
+    </div>
+  `;
+}
+
+/* ---------- descarga CSV ---------- */
+
+function csvCampo(valor) {
+  const texto = Array.isArray(valor)
+    ? valor.join("; ")
+    : valor === null || valor === undefined
+      ? ""
+      : String(valor);
+  return /[",\r\n]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
+}
+
+function csvDeDatos(datos) {
+  const meta = datos.meta;
+  const columnas = [];
+  const filas = [];
+
+  if (meta.tipo === "tabla") {
+    const cols = datos.columnas || [];
+    for (const columna of cols) columnas.push(columna.titulo || columna.campo);
+    for (const fila of datos.filas || []) {
+      filas.push(cols.map((columna) => fila[columna.campo]));
+    }
+    return { columnas, filas };
+  }
+
+  if (datos.conjuntos) {
+    columnas.push("Agrupación", "Período", "Conjunto", "Categoría", "Valor");
+    for (const [clave, conjunto] of Object.entries(datos.conjuntos)) {
+      const nombre = (meta.etiquetasSeries || {})[clave] || clave;
+      for (const [tipo, bloque] of Object.entries(conjunto.periodos || {})) {
+        const agrupacion = ETIQUETAS_PERIODO[tipo] || tipo;
+        (bloque.etiquetas || []).forEach((periodo, indice) => {
+          for (const serie of bloque.series || []) {
+            filas.push([
+              agrupacion,
+              periodo,
+              nombre,
+              serie.etiqueta,
+              serie.valores[indice],
+            ]);
+          }
+        });
+      }
+    }
+    return { columnas, filas };
+  }
+
+  if (datos.periodos) {
+    columnas.push("Agrupación", "Período", "Categoría", "Valor");
+    for (const [tipo, bloque] of Object.entries(datos.periodos)) {
+      const agrupacion = ETIQUETAS_PERIODO[tipo] || tipo;
+      (bloque.etiquetas || []).forEach((periodo, indice) => {
+        for (const serie of bloque.series || []) {
+          filas.push([agrupacion, periodo, serie.etiqueta, serie.valores[indice]]);
+        }
+      });
+    }
+    return { columnas, filas };
+  }
+
+  if (datos.series) {
+    const claves = Object.keys(datos.series);
+    const porPeriodo = claves.some((clave) => clave in ETIQUETAS_PERIODO);
+    if (porPeriodo) columnas.push("Agrupación", "Período", "Valor");
+    else columnas.push("Serie", "Categoría", "Valor");
+
+    for (const [clave, serie] of Object.entries(datos.series)) {
+      const etiqueta = porPeriodo
+        ? ETIQUETAS_PERIODO[clave] || clave
+        : (meta.etiquetasSeries || {})[clave] || clave;
+      for (const fila of serie || []) {
+        filas.push([etiqueta, fila.etiqueta, fila.valor]);
+      }
+    }
+    return { columnas, filas };
+  }
+
+  columnas.push("Etiqueta", "Valor");
+  for (const fila of datos.filas || []) {
+    filas.push([fila.etiqueta, fila.valor]);
+  }
+  return { columnas, filas };
+}
+
+function descargarCSV(datos, meta) {
+  const { columnas, filas } = csvDeDatos(datos);
+  const lineas = [columnas, ...filas].map((fila) => fila.map(csvCampo).join(","));
+  const contenido = "\ufeff" + lineas.join("\r\n") + "\r\n";
+  const blob = new Blob([contenido], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = `${meta.id || "datos"}.csv`;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /* ---------- vista tabla ---------- */
 
 function renderTabla(contenedor, datos, meta) {
@@ -850,7 +958,10 @@ async function renderVista(contenedor, meta) {
     renderGrafico(cuerpo, datos, datos.meta);
   }
 
-  tarjeta.insertAdjacentHTML("beforeend", bloqueConsulta(datos.meta));
+  tarjeta.insertAdjacentHTML("beforeend", bloqueAcciones(datos.meta));
+  tarjeta.querySelector("[data-csv]").addEventListener("click", () => {
+    descargarCSV(datos, datos.meta);
+  });
   return tarjeta;
 }
 

@@ -23,6 +23,17 @@ La misma consulta se ejecuta en los dos servicios de consulta de Wikidata:
 En la consulta de base los conjuntos resultaron **disjuntos**: ninguna obra aparece en
 los dos endpoints. Por eso el script une los resultados por `?item` en lugar de elegir uno.
 
+## Descargar los datos
+
+Cada tarjeta tiene un botón **Descargar CSV** junto a la consulta SPARQL. El archivo se
+genera en el navegador desde el snapshot, con codificación UTF-8 (con BOM para Excel):
+
+- Las tablas exportan todas sus columnas y filas.
+- Las tortas y barras simples exportan `Etiqueta, Valor`.
+- Los gráficos con series o períodos exportan todas las combinaciones en formato largo
+  (`Serie, Categoría, Valor`, `Agrupación, Período, Categoría, Valor` o
+  `Agrupación, Período, Conjunto, Categoría, Valor`).
+
 ## Estructura
 
 ```

@@ -406,6 +406,46 @@ td.fuente {
   padding-left: 1.1rem;
 }
 
+.acciones-datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.85rem;
+}
+
+.acciones-datos .consulta {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.acciones-datos .consulta[open] {
+  flex-basis: 100%;
+}
+
+.accion-datos {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--suave);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.accion-datos:hover {
+  color: var(--acento);
+}
+
+.accion-datos:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
 .pie {
   margin: 2.5rem 0 3rem;
   padding-top: 1.25rem;
