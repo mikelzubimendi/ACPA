@@ -336,7 +336,7 @@ def generos_wikidata(ids: set[str]) -> dict[str, str]:
 def agregar_genero(
     conjuntos: list[tuple[str, list[dict[str, str]]]], vista: dict
 ) -> tuple[dict[str, list[dict]], int, int, str]:
-    """Cuenta autorías por género (P21) y las del primer autor (P1545 = 1)."""
+    """Cuenta autores únicos por género (P21) y el primer autor de cada obra."""
     pares: set[tuple[str, str]] = set()
     primeros: set[tuple[str, str]] = set()
     items: set[str] = set()
@@ -353,11 +353,13 @@ def agregar_genero(
             if (fila.get("orden") or "").strip() == primero:
                 primeros.add((item, autor))
 
-    generos = generos_wikidata({autor for _, autor in pares})
+    autores = {autor for _, autor in pares}
+
+    generos = generos_wikidata(autores)
     etiquetas = etiquetas_wikidata(set(generos.values()))
 
     conteo_total = collections.Counter(
-        generos[autor] for _, autor in pares if autor in generos
+        generos[autor] for autor in autores if autor in generos
     )
     conteo_primer = collections.Counter(
         generos[autor] for _, autor in primeros if autor in generos
@@ -374,8 +376,7 @@ def agregar_genero(
         ]
 
     series = {"total": armar(conteo_total), "primer": armar(conteo_primer)}
-    items_con_genero = {item for item, autor in pares if autor in generos}
-    sin_genero = sum(1 for _, autor in pares if autor not in generos)
+    sin_genero = sum(1 for autor in autores if autor not in generos)
     con_primer = {item for item, _ in primeros}
     primeros_sin_genero = len(
         {item for item, autor in primeros if autor not in generos}
@@ -384,9 +385,11 @@ def agregar_genero(
     notas = []
     if vista.get("nota"):
         notas.append(vista["nota"])
-    if sin_genero:
+    if sin_genero == 1:
+        notas.append("1 autor no tiene género declarado y no se incluye.")
+    elif sin_genero:
         notas.append(
-            f"{sin_genero} autorías no tienen género declarado y no se incluyen."
+            f"{sin_genero} autores no tienen género declarado y no se incluyen."
         )
     if len(items) > len(con_primer):
         notas.append(
@@ -402,7 +405,7 @@ def agregar_genero(
 
     return (
         series,
-        len(items_con_genero),
+        sum(conteo_total.values()),
         len(etiquetas),
         " ".join(notas),
     )

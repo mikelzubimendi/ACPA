@@ -4,7 +4,7 @@
     "titulo": "Trabajos según provincia",
     "descripcion": "Proporción de los trabajos según las provincias argentinas mencionadas como tema principal (P921): Buenos Aires, Río Negro, Chubut y Santa Cruz.",
     "tipo": "torta",
-    "generado": "2026-12-10T15:01:37+00:00",
+    "generado": "2026-12-10T17:28:17+00:00",
     "total": 728,
     "categorias": 4,
     "nota": "Un trabajo puede mencionar más de una provincia. 728 trabajos suman 828 clasificaciones: algunos tienen más de un valor. 3 trabajos no tienen este dato declarado y no se incluyen.",

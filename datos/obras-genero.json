@@ -2,12 +2,12 @@
   "meta": {
     "id": "obras-genero",
     "titulo": "Género de los autores",
-    "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
+    "descripcion": "Autores de los trabajos según su género (P21). En «Todos los autores» cada persona se cuenta una vez, aunque firme varias obras; en «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
     "tipo": "torta",
-    "generado": "2026-12-10T15:01:56+00:00",
-    "total": 727,
+    "generado": "2026-12-11T11:03:08+00:00",
+    "total": 394,
     "categorias": 2,
-    "nota": "Una misma persona puede aparecer en varias autorías. 2 autorías no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1). 1 primer autor no tiene género declarado.",
+    "nota": "Una obra puede tener más de un autor. 2 autores no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1). 1 primer autor no tiene género declarado.",
     "ancho": "",
     "orden": 70,
     "ejeX": "",
@@ -25,7 +25,7 @@
       "primer": "Primer autor"
     },
     "unidades": {
-      "total": "autorías",
+      "total": "autores",
       "primer": "obras"
     },
     "unidad": "",
@@ -49,11 +49,11 @@
     "total": [
       {
         "etiqueta": "femenino",
-        "valor": 889
+        "valor": 207
       },
       {
         "etiqueta": "masculino",
-        "valor": 787
+        "valor": 187
       }
     ],
     "primer": [

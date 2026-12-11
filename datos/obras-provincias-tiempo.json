@@ -4,7 +4,7 @@
     "titulo": "Provincias en el tiempo",
     "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-10T15:01:39+00:00",
+    "generado": "2026-12-10T17:28:18+00:00",
     "total": 828,
     "categorias": 4,
     "nota": "Un trabajo puede mencionar más de una provincia. 3 trabajos no tienen este dato declarado y no se incluyen.",

@@ -126,10 +126,11 @@ Para un cruce de una categoría con el tiempo, se usa `"cruce": { "campo": "idio
 y `"porDefecto": "decada"` para armar los botones. El gráfico apilado permite alternar
 el período y ver valores totales o proporcionales.
 
-Para contar autorías por género se agrega `"genero": true` a la vista; la consulta debe
-devolver `?item`, `?autor` y `?orden` (calificador P1545). El script resuelve el género
-(P21) de cada autor contra la API de Wikidata, porque el endpoint scholarly no lo
-devuelve, y genera dos series: todas las autorías y solo el primer autor (`P1545 = 1`).
+Para contar autores únicos por género se agrega `"genero": true` a la vista; la consulta
+debe devolver `?item`, `?autor` y `?orden` (calificador P1545). El script resuelve el
+género (P21) de cada autor contra la API de Wikidata, porque el endpoint scholarly no lo
+devuelve, cuenta a cada persona una sola vez y genera dos series: todos los autores y
+solo quienes figuran como primer autor (`P1545 = 1`).
 
 Para cruzar el género de los autores con el tiempo se usa `"cruceGenero": { "periodos":
 { "decada": 10, "lustro": 5 } }`; la consulta debe devolver `?item`, `?autor`, `?orden`

@@ -4,7 +4,7 @@
     "titulo": "Obras por endpoint",
     "descripcion": "Cuántas obras aporta cada endpoint de WDQS y cuántas están en ambos.",
     "tipo": "torta",
-    "generado": "2026-12-10T15:01:36+00:00",
+    "generado": "2026-12-10T17:28:15+00:00",
     "total": 731,
     "ejeX": "Endpoint",
     "ejeY": "Obras",

@@ -130,15 +130,15 @@
       "id": "obras-genero",
       "orden": 70,
       "titulo": "Género de los autores",
-      "descripcion": "Autorías de los trabajos según el género (P21) de cada autor. Se puede ver el conjunto de todas las autorías o solo las del primer autor, identificado por el orden dentro de la serie (P1545 = 1).",
+      "descripcion": "Autores de los trabajos según su género (P21). En «Todos los autores» cada persona se cuenta una vez, aunque firme varias obras; en «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
       "tipo": "torta",
       "clave": "item",
       "genero": true,
       "series": ["total", "primer"],
       "porDefecto": "total",
       "etiquetasSeries": { "total": "Todos los autores", "primer": "Primer autor" },
-      "unidades": { "total": "autorías", "primer": "obras" },
-      "nota": "Una misma persona puede aparecer en varias autorías.",
+      "unidades": { "total": "autores", "primer": "obras" },
+      "nota": "Una obra puede tener más de un autor.",
       "archivo": "genero.rq",
       "fuentes": [
         {
