@@ -4,8 +4,8 @@
     "titulo": "Provincias en el tiempo",
     "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-10T17:28:18+00:00",
-    "total": 828,
+    "generado": "2026-12-17T17:51:23+00:00",
+    "total": 839,
     "categorias": 4,
     "nota": "Un trabajo puede mencionar más de una provincia. 3 trabajos no tienen este dato declarado y no se incluyen.",
     "ancho": "",
@@ -22,18 +22,19 @@
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
+    "conteoUnico": false,
     "unidad": "menciones",
     "consulta": "# Provincias argentinas (P921) y fecha de publicación (P577) de las obras\n# cuyo tema principal es \"arqueología de la costa patagónica argentina\"\n# (Q115632712): Buenos Aires, Río Negro, Chubut y Santa Cruz.\n\nSELECT DISTINCT ?item ?tema ?temaLabel ?fecha WHERE {\n  ?item wdt:P921 wd:Q115632712 ;\n        wdt:P921 ?tema .\n  VALUES ?tema { wd:Q44754 wd:Q44802 wd:Q45007 wd:Q44821 }\n  OPTIONAL { ?item wdt:P577 ?fecha . }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 118
+        "filas": 123
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 716
+        "filas": 722
       }
     ]
   },
@@ -80,7 +81,7 @@
             22,
             135,
             174,
-            51
+            52
           ]
         },
         {
@@ -102,7 +103,7 @@
             4,
             27,
             103,
-            26
+            28
           ]
         },
         {
@@ -123,8 +124,8 @@
             10,
             9,
             26,
-            70,
-            20
+            71,
+            26
           ]
         },
         {
@@ -146,7 +147,7 @@
             1,
             3,
             7,
-            3
+            4
           ]
         }
       ]
@@ -223,7 +224,7 @@
             62,
             112,
             41,
-            10
+            11
           ]
         },
         {
@@ -261,7 +262,7 @@
             47,
             56,
             24,
-            2
+            4
           ]
         },
         {
@@ -297,9 +298,9 @@
             8,
             18,
             21,
-            49,
-            15,
-            5
+            50,
+            18,
+            8
           ]
         },
         {
@@ -337,7 +338,7 @@
             4,
             3,
             1,
-            2
+            3
           ]
         }
       ]

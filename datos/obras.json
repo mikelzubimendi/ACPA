@@ -4,8 +4,8 @@
     "titulo": "Obras sobre arqueología de la costa patagónica argentina",
     "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
     "tipo": "tabla",
-    "generado": "2026-12-10T17:28:15+00:00",
-    "total": 731,
+    "generado": "2026-12-17T17:51:18+00:00",
+    "total": 739,
     "categorias": 0,
     "nota": "",
     "ancho": "",
@@ -19,18 +19,19 @@
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
+    "conteoUnico": false,
     "unidad": "",
     "consulta": "# Obras cuyo tema principal (P921) es\n# \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# La misma consulta se ejecuta en los dos endpoints de WDQS\n# (principal y scholarly) y los resultados se unen por ?item.\n\nSELECT DISTINCT ?item ?itemLabel ?itemDescription ?fecha ?doi WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  OPTIONAL { ?item wdt:P577 ?fecha . }\n  OPTIONAL { ?item wdt:P356 ?doi . }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 100
+        "filas": 103
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 637
+        "filas": 642
       }
     ]
   },
@@ -942,6 +943,34 @@
       "itemDescription": "capitulo de libro académico publicado en 2023",
       "fecha": "2023-12-01T00:00:00Z",
       "doi": "10.5744/florida/9780813069821.003.0027",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142604324",
+      "itemLabel": "10 Tides, Sand, and Timbers: A Threatened Mid-Nineteenth-Century Wreck Site on the Coast of Patagonia",
+      "itemDescription": "capitulo de libro científico",
+      "fecha": "2025-05-06T00:00:00Z",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142676119",
+      "itemLabel": "Inland and Maritime Adaptations in the Southern Cone",
+      "itemDescription": "capitulo de libro académico publicado en 2026",
+      "fecha": "2026-05-21T00:00:00Z",
+      "doi": "10.1093/oxfordhb/9780195391367.013.30",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142692182",
+      "itemLabel": "Los primeros pobladores humanos: arqueología de la Bajada Colombo",
+      "itemDescription": "capitulo de libro académico publicado en 2017",
+      "fecha": "2017-01-01T00:00:00Z",
       "fuentes": [
         "WDQS principal"
       ]
@@ -6501,6 +6530,16 @@
       ]
     },
     {
+      "item": "http://www.wikidata.org/entity/Q141423767",
+      "itemLabel": "Reclaimed Anchors in Urban Contexts: Case Studies from Buenos Aires, Puerto Madryn, and Puerto Pirámides (Argentina)",
+      "itemDescription": "scholarly article published in International Journal of Nautical Archaeology, vol. 54, no. 1 (2025) (DOI: 10.1080/10572414.2024.2319802)",
+      "fecha": "2025-01-02T00:00:00Z",
+      "doi": "10.1080/10572414.2024.2319802",
+      "fuentes": [
+        "WDQS scholarly"
+      ]
+    },
+    {
       "item": "http://www.wikidata.org/entity/Q141658996",
       "itemLabel": "Estructuras de rocas rojizas en la margen sur de la cuenca inferior del río Santa Cruz (Patagonia, Argentina)",
       "itemDescription": "Trabajo publicado en acta de congreso",
@@ -6598,6 +6637,45 @@
       "itemDescription": "artículo científico publicado en 2026",
       "fecha": "2026-01-01T00:00:00Z",
       "doi": "10.1016/j.culher.2026.09.001",
+      "fuentes": [
+        "WDQS scholarly"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142684822",
+      "itemLabel": "Circulación de obsidiana en el valle inferior y desembocadura del río Chubut (Patagonia Argentina) durante el Holoceno tardío",
+      "itemDescription": "artículo científico publicado en 2024",
+      "fecha": "2024-01-01T00:00:00Z",
+      "fuentes": [
+        "WDQS scholarly"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142696404",
+      "itemLabel": "Puntas pedunculadas pequeñas: variabilidad morfométrica y distribución espacial en el norte de la provincia del Chubut (Patagonia argentina) durante el Holoceno tardío",
+      "itemDescription": "artículo científico publicado en 2020",
+      "fecha": "2020-02-02T00:00:00Z",
+      "doi": "10.4067/S0717-73562020005000501",
+      "fuentes": [
+        "WDQS scholarly"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142698097",
+      "itemLabel": "Primeros resultados sobre la percepción social del patrimonio cultural de la península Valdés (Patagonia), según sus visitantes",
+      "itemDescription": "artículo científico publicado en 2023",
+      "fecha": "2023-08-15T00:00:00Z",
+      "doi": "10.11144/Javeriana.apu36.prps",
+      "fuentes": [
+        "WDQS scholarly"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142699697",
+      "itemLabel": "From the arid core to the Atlantic coast of North Patagonia: Long-distance human mobility during the Late Holocene revealed by δ18O isoscape spatial modeling",
+      "itemDescription": "artículo científico publicado en 2026",
+      "fecha": "2026-10-01T00:00:00Z",
+      "doi": "10.1016/j.jasrep.2026.105908",
       "fuentes": [
         "WDQS scholarly"
       ]

@@ -4,8 +4,8 @@
     "titulo": "Cantidad de trabajos por período",
     "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
     "tipo": "barras",
-    "generado": "2026-12-10T17:28:15+00:00",
-    "total": 731,
+    "generado": "2026-12-17T17:51:18+00:00",
+    "total": 739,
     "ejeX": "",
     "ejeY": "Trabajos",
     "origen": "obras",
@@ -23,12 +23,12 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 100
+        "filas": 103
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 637
+        "filas": 642
       }
     ]
   },
@@ -95,11 +95,11 @@
     },
     {
       "etiqueta": "2010",
-      "valor": 329
+      "valor": 330
     },
     {
       "etiqueta": "2020",
-      "valor": 98
+      "valor": 105
     }
   ],
   "series": {
@@ -706,7 +706,7 @@
       },
       {
         "etiqueta": "2017",
-        "valor": 23
+        "valor": 24
       },
       {
         "etiqueta": "2018",
@@ -718,7 +718,7 @@
       },
       {
         "etiqueta": "2020",
-        "valor": 18
+        "valor": 19
       },
       {
         "etiqueta": "2021",
@@ -730,19 +730,19 @@
       },
       {
         "etiqueta": "2023",
-        "valor": 24
+        "valor": 25
       },
       {
         "etiqueta": "2024",
-        "valor": 10
+        "valor": 11
       },
       {
         "etiqueta": "2025",
-        "valor": 7
+        "valor": 9
       },
       {
         "etiqueta": "2026",
-        "valor": 10
+        "valor": 12
       }
     ],
     "lustro": [
@@ -868,15 +868,15 @@
       },
       {
         "etiqueta": "2015",
-        "valor": 203
+        "valor": 204
       },
       {
         "etiqueta": "2020",
-        "valor": 81
+        "valor": 84
       },
       {
         "etiqueta": "2025",
-        "valor": 17
+        "valor": 21
       }
     ],
     "decada": [
@@ -942,11 +942,11 @@
       },
       {
         "etiqueta": "2010",
-        "valor": 329
+        "valor": 330
       },
       {
         "etiqueta": "2020",
-        "valor": 98
+        "valor": 105
       }
     ]
   }

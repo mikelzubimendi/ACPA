@@ -4,8 +4,8 @@
     "titulo": "Trabajos según idioma",
     "descripcion": "Distribución de los trabajos según el «idioma de la obra o del nombre» (P407).",
     "tipo": "barras",
-    "generado": "2026-12-10T17:28:22+00:00",
-    "total": 731,
+    "generado": "2026-12-17T17:51:28+00:00",
+    "total": 738,
     "categorias": 5,
     "nota": "",
     "ancho": "mitad",
@@ -19,18 +19,19 @@
     "series": [],
     "etiquetasSeries": {},
     "unidades": {},
+    "conteoUnico": false,
     "unidad": "",
     "consulta": "# Idioma de la obra o del nombre (P407) de las obras cuyo tema principal\n# (P921) es \"arqueología de la costa patagónica argentina\" (Q115632712).\n#\n# El script une los pares ítem-idioma de los dos endpoints para no duplicar\n# y resuelve las etiquetas faltantes con la API de Wikidata.\n\nSELECT DISTINCT ?item ?idioma ?idiomaLabel WHERE {\n  ?item wdt:P921 wd:Q115632712 .\n  ?item wdt:P407 ?idioma .\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"es,en\". }\n}\n",
     "fuentes": [
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 99
+        "filas": 102
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 632
+        "filas": 636
       }
     ]
   },
@@ -38,11 +39,11 @@
   "filas": [
     {
       "etiqueta": "español",
-      "valor": 623
+      "valor": 627
     },
     {
       "etiqueta": "inglés",
-      "valor": 101
+      "valor": 104
     },
     {
       "etiqueta": "italiano",

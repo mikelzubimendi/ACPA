@@ -4,10 +4,10 @@
     "titulo": "Género de los autores en el tiempo",
     "descripcion": "Autores únicos por período y género (P577 y P21). Cada persona se cuenta una vez por período, aunque firme varias obras; si publicó en varios períodos aparece en cada uno. En «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-11T11:34:51+00:00",
-    "total": 394,
+    "generado": "2026-12-17T17:52:07+00:00",
+    "total": 402,
     "categorias": 2,
-    "nota": "Cada persona se cuenta una vez por período; si publicó en varios períodos aparece en cada uno. En los primeros períodos las proporciones se basan en pocos casos. 2 autores no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1).",
+    "nota": "Cada persona se cuenta una vez por período; si publicó en varios períodos aparece en cada uno. En los primeros períodos las proporciones se basan en pocos casos. 3 autores no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1).",
     "ancho": "",
     "orden": 80,
     "ejeX": "",
@@ -38,12 +38,12 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 238
+        "filas": 255
       },
       {
         "nombre": "WDQS scholarly",
         "endpoint": "https://query-scholarly-next.wikidata.org/sparql",
-        "filas": 1474
+        "filas": 1489
       }
     ]
   },
@@ -92,7 +92,7 @@
                 19,
                 85,
                 111,
-                69
+                77
               ]
             },
             {
@@ -114,7 +114,7 @@
                 18,
                 66,
                 73,
-                50
+                54
               ]
             }
           ]
@@ -189,9 +189,9 @@
                 39,
                 71,
                 66,
-                75,
-                56,
-                32
+                76,
+                58,
+                38
               ]
             },
             {
@@ -228,8 +228,8 @@
                 53,
                 42,
                 57,
-                40,
-                19
+                41,
+                23
               ]
             }
           ]
@@ -277,8 +277,8 @@
                 5,
                 17,
                 96,
-                191,
-                65
+                192,
+                70
               ]
             },
             {
@@ -300,7 +300,7 @@
                 12,
                 75,
                 137,
-                32
+                34
               ]
             }
           ]
@@ -375,9 +375,9 @@
                 33,
                 63,
                 70,
-                121,
-                56,
-                9
+                122,
+                59,
+                11
               ]
             },
             {
@@ -415,7 +415,7 @@
                 55,
                 82,
                 25,
-                7
+                9
               ]
             }
           ]
