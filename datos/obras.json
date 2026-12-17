@@ -4,8 +4,8 @@
     "titulo": "Obras sobre arqueología de la costa patagónica argentina",
     "descripcion": "Elementos de Wikidata con «tema principal de la obra» (P921) = Q115632712. Se unen los resultados del WDQS principal y del WDQS scholarly.",
     "tipo": "tabla",
-    "generado": "2026-12-17T17:51:18+00:00",
-    "total": 739,
+    "generado": "2026-12-17T18:24:29+00:00",
+    "total": 741,
     "categorias": 0,
     "nota": "",
     "ancho": "",
@@ -26,7 +26,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 103
+        "filas": 105
       },
       {
         "nombre": "WDQS scholarly",
@@ -971,6 +971,24 @@
       "itemLabel": "Los primeros pobladores humanos: arqueología de la Bajada Colombo",
       "itemDescription": "capitulo de libro académico publicado en 2017",
       "fecha": "2017-01-01T00:00:00Z",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142702486",
+      "itemLabel": "Paisaje habitado: experiencias de puesta en valor del patrimonio arqueológico e histórico en Península Valdés (Patagonia argentina)",
+      "itemDescription": "capitulo de libro académico publicado en 2023",
+      "fecha": "2023-01-01T00:00:00Z",
+      "fuentes": [
+        "WDQS principal"
+      ]
+    },
+    {
+      "item": "http://www.wikidata.org/entity/Q142703046",
+      "itemLabel": "La arqueología regional y su aporte a la gestión del patrimonio cultural de la costa central del Golfo San Jorge",
+      "itemDescription": "capitulo de libro académico publicado en 2023",
+      "fecha": "2023-01-01T00:00:00Z",
       "fuentes": [
         "WDQS principal"
       ]

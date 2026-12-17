@@ -4,8 +4,8 @@
     "titulo": "Género de los autores",
     "descripcion": "Autores de los trabajos según su género (P21). En «Todos los autores» cada persona se cuenta una vez, aunque firme varias obras; en «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
     "tipo": "torta",
-    "generado": "2026-12-17T17:51:47+00:00",
-    "total": 402,
+    "generado": "2026-12-17T18:24:56+00:00",
+    "total": 405,
     "categorias": 2,
     "nota": "Una obra puede tener más de un autor. 3 autores no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1). 1 primer autor no tiene género declarado.",
     "ancho": "",
@@ -35,7 +35,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 254
+        "filas": 263
       },
       {
         "nombre": "WDQS scholarly",
@@ -50,17 +50,17 @@
     "total": [
       {
         "etiqueta": "femenino",
-        "valor": 214
+        "valor": 215
       },
       {
         "etiqueta": "masculino",
-        "valor": 188
+        "valor": 190
       }
     ],
     "primer": [
       {
         "etiqueta": "femenino",
-        "valor": 389
+        "valor": 391
       },
       {
         "etiqueta": "masculino",

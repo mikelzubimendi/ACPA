@@ -4,8 +4,8 @@
     "titulo": "Provincias en el tiempo",
     "descripcion": "Trabajos por período y provincia (P577 y P921). Se puede agrupar por lustro o década y ver los totales o la proporción de cada provincia.",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-17T17:51:23+00:00",
-    "total": 839,
+    "generado": "2026-12-17T18:24:34+00:00",
+    "total": 841,
     "categorias": 4,
     "nota": "Un trabajo puede mencionar más de una provincia. 3 trabajos no tienen este dato declarado y no se incluyen.",
     "ancho": "",
@@ -29,7 +29,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 123
+        "filas": 125
       },
       {
         "nombre": "WDQS scholarly",
@@ -125,7 +125,7 @@
             9,
             26,
             71,
-            26
+            28
           ]
         },
         {
@@ -299,7 +299,7 @@
             18,
             21,
             50,
-            18,
+            20,
             8
           ]
         },

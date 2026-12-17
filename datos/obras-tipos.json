@@ -4,8 +4,8 @@
     "titulo": "Trabajos según tipo de publicación",
     "descripcion": "Distribución de los trabajos según «instancia de» (P31): artículo científico, comunicación científica, capítulo de libro, tesis, etc.",
     "tipo": "torta",
-    "generado": "2026-12-17T17:51:25+00:00",
-    "total": 739,
+    "generado": "2026-12-17T18:24:38+00:00",
+    "total": 741,
     "categorias": 8,
     "nota": "No se incluyen «obra escrita» ni «edición, traducción o versión».",
     "ancho": "mitad",
@@ -26,7 +26,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 104
+        "filas": 106
       },
       {
         "nombre": "WDQS scholarly",
@@ -47,7 +47,7 @@
     },
     {
       "etiqueta": "capítulo de libro académico",
-      "valor": 80
+      "valor": 82
     },
     {
       "etiqueta": "tesis doctoral",

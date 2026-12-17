@@ -4,8 +4,8 @@
     "titulo": "Cantidad de trabajos por período",
     "descripcion": "Trabajos agrupados por año, lustro o década de publicación (P577).",
     "tipo": "barras",
-    "generado": "2026-12-17T17:51:18+00:00",
-    "total": 739,
+    "generado": "2026-12-17T18:24:29+00:00",
+    "total": 741,
     "ejeX": "",
     "ejeY": "Trabajos",
     "origen": "obras",
@@ -23,7 +23,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 103
+        "filas": 105
       },
       {
         "nombre": "WDQS scholarly",
@@ -99,7 +99,7 @@
     },
     {
       "etiqueta": "2020",
-      "valor": 105
+      "valor": 107
     }
   ],
   "series": {
@@ -730,7 +730,7 @@
       },
       {
         "etiqueta": "2023",
-        "valor": 25
+        "valor": 27
       },
       {
         "etiqueta": "2024",
@@ -872,7 +872,7 @@
       },
       {
         "etiqueta": "2020",
-        "valor": 84
+        "valor": 86
       },
       {
         "etiqueta": "2025",
@@ -946,7 +946,7 @@
       },
       {
         "etiqueta": "2020",
-        "valor": 105
+        "valor": 107
       }
     ]
   }

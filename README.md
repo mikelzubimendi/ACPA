@@ -16,9 +16,9 @@ La misma consulta se ejecuta en los dos servicios de consulta de Wikidata:
 
 | Endpoint | Obras únicas |
 | --- | ---: |
-| [`query-next.wikidata.org`](https://query-next.wikidata.org/) (principal) | 102 |
+| [`query-next.wikidata.org`](https://query-next.wikidata.org/) (principal) | 104 |
 | [`query-scholarly-next.wikidata.org`](https://query-scholarly-next.wikidata.org/) (scholarly) | 637 |
-| **Unión por ítem (QID)** | **739** |
+| **Unión por ítem (QID)** | **741** |
 
 En la consulta de base los conjuntos resultaron **disjuntos**: ninguna obra aparece en
 los dos endpoints. Por eso el script une los resultados por `?item` en lugar de elegir uno.

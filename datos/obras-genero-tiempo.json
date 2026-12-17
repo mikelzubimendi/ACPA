@@ -4,8 +4,8 @@
     "titulo": "Género de los autores en el tiempo",
     "descripcion": "Autores únicos por período y género (P577 y P21). Cada persona se cuenta una vez por período, aunque firme varias obras; si publicó en varios períodos aparece en cada uno. En «Primer autor» se cuenta un primer autor por obra (P1545 = 1).",
     "tipo": "barras-apiladas",
-    "generado": "2026-12-17T17:52:07+00:00",
-    "total": 402,
+    "generado": "2026-12-17T18:25:15+00:00",
+    "total": 405,
     "categorias": 2,
     "nota": "Cada persona se cuenta una vez por período; si publicó en varios períodos aparece en cada uno. En los primeros períodos las proporciones se basan en pocos casos. 3 autores no tienen género declarado y no se incluyen. 3 trabajos no tienen primer autor identificado (P1545 = 1).",
     "ancho": "",
@@ -38,7 +38,7 @@
       {
         "nombre": "WDQS principal",
         "endpoint": "https://query-next.wikidata.org/sparql",
-        "filas": 255
+        "filas": 264
       },
       {
         "nombre": "WDQS scholarly",
@@ -92,7 +92,7 @@
                 19,
                 85,
                 111,
-                77
+                78
               ]
             },
             {
@@ -114,7 +114,7 @@
                 18,
                 66,
                 73,
-                54
+                57
               ]
             }
           ]
@@ -190,7 +190,7 @@
                 71,
                 66,
                 76,
-                58,
+                60,
                 38
               ]
             },
@@ -228,7 +228,7 @@
                 53,
                 42,
                 57,
-                41,
+                45,
                 23
               ]
             }
@@ -278,7 +278,7 @@
                 17,
                 96,
                 192,
-                70
+                72
               ]
             },
             {
@@ -376,7 +376,7 @@
                 63,
                 70,
                 122,
-                59,
+                61,
                 11
               ]
             },
